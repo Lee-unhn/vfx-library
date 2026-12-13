@@ -1,6 +1,6 @@
 # 04 血符文 Blood Rune
 
-免費下載商用，MIT 授權。地上畫出一個血紅法陣，符文一個一個亮起來，最後整個爆開，適合召喚陣、傳送門、Boss 登場、大招。
+MIT 授權，程式碼與貼圖都公開。地上畫出一個血紅法陣，符文一個一個亮起來，最後整個爆開，適合召喚陣、傳送門、Boss 登場、大招。
 
 - 海報是 AI 生成的示意圖，預覽影片是海報動起來的版本，真正能用的是 `assets/` 貼圖和 `godot/` 範例。
 - 貼圖是一張圖排成 16 格的「翻頁動畫書」：一格一格翻過去，畫面就動起來了。
@@ -12,7 +12,7 @@
 - `04-blood-rune-2-what.png` — 這招是什麼
 - `04-blood-rune-3-usable.png` — 真的能用
 - `04-blood-rune-4-how.png` — 怎麼用
-- `04-blood-rune-5-download.png` — 免費下載
+- `04-blood-rune-5-download.png` — MIT 授權說明
 - `04-blood-rune-animated.mp4` — 會動的預覽，約 10 秒
 - `assets/rune.png` — 主法陣 flipbook，512×512，4×4 共 16 格
 - `assets/energy.png` — 紅色能量 flipbook，512×512，4×4 共 16 格
