@@ -1,6 +1,6 @@
 # 05 冰霜新星 Frost Nova
 
-免費下載商用，MIT 授權。一圈冰環從腳下炸開往外擴散，冰刺跟著竄起，雪霧散開，適合範圍凍結、法師大招、Boss 技能、控場。
+MIT 授權，程式碼與貼圖都公開。一圈冰環從腳下炸開往外擴散，冰刺跟著竄起，雪霧散開，適合範圍凍結、法師大招、Boss 技能、控場。
 
 - 海報是 AI 生成的示意圖（圖上有標示），預覽影片是用包裡貼圖實際算出來的，真正能用的是 `assets/` 貼圖和 `godot/` 範例，實際效果以貼圖和範例為準。
 - 貼圖是一張圖排成 16 格的「翻頁動畫書」：一格一格翻過去，畫面就動起來了。
@@ -12,7 +12,7 @@
 - `05-frost-nova-2-what.png` — 這招是什麼
 - `05-frost-nova-3-usable.png` — 真的能用
 - `05-frost-nova-4-how.png` — 怎麼用
-- `05-frost-nova-5-download.png` — 免費下載
+- `05-frost-nova-5-download.png` — MIT 授權說明
 - `05-frost-nova-animated.mp4` — 會動的預覽，8 秒，用包裡貼圖算出來的
 - `assets/nova.png` — 冰環擴散 flipbook，512×512，4×4 共 16 格
 - `assets/shards.png` — 冰刺竄起 flipbook，512×512，4×4 共 16 格
