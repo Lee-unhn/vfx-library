@@ -1,0 +1,436 @@
+{
+ "comment": "PROMPT: Anime hand-drawn fireball, Mika Mobile Fireball VFX Breakdown style, orange-yellow-black high contrast, isometric 2.5D, two-handed mage charging a teardrop fireball with tongues between both palms, big glowing rune circle drawing itself on the ground, flaming ring around the fireball, scorch mark left on the ground, heat distortion shimmer. Beats: 0.00-0.40 chant, charge orb grows between both hands, flame ring spins around it, sparks gather into the center, heat haze shimmers. Fireball v9 prompt-driven, maneki-vfx.",
+ "duration": 0.4,
+ "format": "maneki-vfx/0",
+ "glow": {
+  "bloom": 0.05,
+  "intensity": 0.9,
+  "threshold": 1.0
+ },
+ "layers": [
+  {
+   "attenuation": 1.6,
+   "color": "$primary",
+   "energy": {
+    "curve": [
+     [
+      0,
+      0.4
+     ],
+     [
+      0.5,
+      1.6
+     ],
+     [
+      1,
+      2.6
+     ]
+    ]
+   },
+   "id": "charge_light",
+   "life": 0.4,
+   "position": [
+    -6.65,
+    1.15,
+    1.0
+   ],
+   "range": 4.0,
+   "role": "light",
+   "start": 0,
+   "type": "light"
+  },
+  {
+   "comment": "The charge orb between both hands: white-hot core growing, four-point glint spinning.",
+   "id": "charge_orb",
+   "life": 0.4,
+   "material": {
+    "alpha": "body",
+    "color": "ramp",
+    "emission": 4,
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "radius": 0.6,
+      "shape": "glow",
+      "thickness": 1.2
+     },
+     {
+      "id": "star",
+      "op": "shape",
+      "points": 4,
+      "radius": 1.0,
+      "shape": "star",
+      "softness": 0.03,
+      "thickness": 0.1
+     },
+     {
+      "a": "g",
+      "b": "star",
+      "fn": "max",
+      "id": "body",
+      "op": "math"
+     },
+     {
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ],
+      "id": "ramp",
+      "in": "body",
+      "op": "gradient_map"
+     }
+    ]
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.6
+     ],
+     [
+      0.2,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "position": [
+    -6.65,
+    1.15,
+    1.0
+   ],
+   "role": "core",
+   "rotation": {
+    "curve": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       0,
+       180
+      ]
+     ]
+    ]
+   },
+   "size": {
+    "curve": [
+     [
+      0,
+      0.4
+     ],
+     [
+      0.5,
+      1.1
+     ],
+     [
+      1,
+      1.8
+     ]
+    ],
+    "ease": "out"
+   },
+   "start": 0,
+   "type": "sprite"
+  },
+  {
+   "comment": "Flaming ring around the charging orb, spinning, breaking into arcs as it grows.",
+   "id": "charge_ring",
+   "life": 0.4,
+   "material": {
+    "alpha": "a",
+    "color": {
+     "curve": [
+      [
+       0,
+       "$accent"
+      ],
+      [
+       0.3,
+       "$primary"
+      ],
+      [
+       1,
+       "$secondary"
+      ]
+     ]
+    },
+    "depth_test": false,
+    "emission": 3,
+    "nodes": [
+     {
+      "id": "pol",
+      "op": "polar"
+     },
+     {
+      "axis": "v",
+      "end": 0.9,
+      "feather_end": 0.03,
+      "feather_start": 0.1,
+      "id": "front",
+      "op": "mask",
+      "start": 0.55,
+      "uv": "pol"
+     },
+     {
+      "id": "breakup",
+      "octaves": 2,
+      "op": "noise",
+      "scale": [
+       16,
+       2
+      ],
+      "seed": 9,
+      "uv": "pol"
+     },
+     {
+      "a": "front",
+      "b": "breakup",
+      "fn": "multiply",
+      "id": "field",
+      "op": "math"
+     },
+     {
+      "amount": {
+       "curve": [
+        [
+         0,
+         0.1
+        ],
+        [
+         1,
+         0.4
+        ]
+       ]
+      },
+      "id": "a",
+      "in": "field",
+      "op": "erode",
+      "softness": 0.1
+     }
+    ]
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.5,
+      1
+     ],
+     [
+      1,
+      0.9
+     ]
+    ]
+   },
+   "position": [
+    -6.65,
+    1.15,
+    1.0
+   ],
+   "role": "core",
+   "rotation": {
+    "curve": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       0,
+       120
+      ]
+     ]
+    ]
+   },
+   "size": {
+    "curve": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      2.8
+     ]
+    ],
+    "ease": "out"
+   },
+   "start": 0,
+   "type": "sprite"
+  },
+  {
+   "alpha_over_life": [
+    [
+     0,
+     0
+    ],
+    [
+     0.2,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "attract": 1,
+   "attract_power": 2.2,
+   "attract_to": [
+    -6.65,
+    1.15,
+    1.0
+   ],
+   "color": [
+    [
+     0,
+     "$secondary"
+    ],
+    [
+     0.5,
+     "$primary"
+    ],
+    [
+     1,
+     "$core"
+    ]
+   ],
+   "comment": "Sparks born on the rune circle rim and pulled into the charge orb.",
+   "emission": 3.5,
+   "emit_shape": "ring",
+   "emit_size": [
+    1.7,
+    0,
+    0
+   ],
+   "id": "gather_sparks",
+   "life": 0.3,
+   "lifetime": [
+    0.2,
+    0.28
+   ],
+   "orbit": [
+    60,
+    110
+   ],
+   "position": [
+    -6.65,
+    0.15,
+    1.0
+   ],
+   "rate": 80,
+   "ribbon": 0.08,
+   "ribbon_segments": 12,
+   "role": "sparks",
+   "seed": 11,
+   "size": [
+    0.05,
+    0.085
+   ],
+   "size_over_life": [
+    [
+     0,
+     0.4
+    ],
+    [
+     0.5,
+     1
+    ],
+    [
+     1,
+     0.6
+    ]
+   ],
+   "speed": 0,
+   "start": 0.05,
+   "type": "burst"
+  },
+  {
+   "amount": {
+    "curve": [
+     [
+      0,
+      0.02
+     ],
+     [
+      1,
+      0.06
+     ]
+    ]
+   },
+   "id": "charge_haze",
+   "life": 0.4,
+   "material": {
+    "depth_test": false,
+    "nodes": [
+     {
+      "id": "r",
+      "op": "shape",
+      "radius": 0.8,
+      "shape": "ring",
+      "softness": 0.15,
+      "thickness": 0.4
+     }
+    ]
+   },
+   "position": [
+    -6.65,
+    1.15,
+    1.0
+   ],
+   "role": "distortion",
+   "size": 2.2,
+   "start": 0,
+   "type": "distortion"
+  }
+ ],
+ "name": "fireball_charge",
+ "palette": {
+  "accent": "#ff7a2e",
+  "core": "#ffffff",
+  "dark": "#0a0a0a",
+  "primary": "#ffc23d",
+  "secondary": "#ff4d12"
+ },
+ "preview": {
+  "center": [
+   -6.65,
+   1.0,
+   0
+  ],
+  "extent": 3.0,
+  "ground": 0
+ },
+ "space": "3d",
+ "style": "anime"
+}

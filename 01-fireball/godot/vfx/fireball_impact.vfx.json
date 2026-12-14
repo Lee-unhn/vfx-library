@@ -1,0 +1,847 @@
+{
+ "comment": "PROMPT: Anime hand-drawn fireball, Mika Mobile Fireball VFX Breakdown style, orange-yellow-black high contrast, isometric 2.5D. Beats: 1.10 impact at the dummy chest (6.65, 1.15), flash + expanding fireball + shockwave ring + 90 sparks + embers, scorch mark with two-color alpha erosion left on the ground, dummy knocked back. 1.10-1.80 dissipation. Fireball v9 prompt-driven, maneki-vfx.",
+ "duration": 0.7,
+ "events": [
+  {
+   "at": 0.0,
+   "name": "hit",
+   "type": "cue"
+  },
+  {
+   "amplitude": 0.12,
+   "at": 0.0,
+   "duration": 0.25,
+   "frequency": 30,
+   "type": "shake"
+  },
+  {
+   "at": 0.03,
+   "duration": 0.05,
+   "type": "hit_stop"
+  }
+ ],
+ "format": "maneki-vfx/0",
+ "glow": {
+  "bloom": 0.05,
+  "intensity": 0.9,
+  "threshold": 1.0
+ },
+ "layers": [
+  {
+   "color": {
+    "curve": [
+     [
+      0,
+      "$primary"
+     ],
+     [
+      1,
+      "$secondary"
+     ]
+    ]
+   },
+   "energy": {
+    "curve": [
+     [
+      0,
+      2.6
+     ],
+     [
+      0.15,
+      1.5
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "out"
+   },
+   "id": "hit_light",
+   "life": 0.45,
+   "position": [
+    6.65,
+    1.5,
+    1.0
+   ],
+   "range": 4.0,
+   "role": "light",
+   "start": 0,
+   "type": "light"
+  },
+  {
+   "amount": 0.18,
+   "color": "$primary",
+   "id": "hit_flash_screen",
+   "life": 0.02,
+   "mode": "flash",
+   "role": "flash",
+   "start": 0,
+   "type": "screen_flash"
+  },
+  {
+   "comment": "The impact: a crisp glint over a hot glow.",
+   "id": "hit_flare",
+   "life": 0.22,
+   "material": {
+    "alpha": "a",
+    "color": "ramp",
+    "emission": 3.2,
+    "nodes": [
+     {
+      "id": "star",
+      "op": "shape",
+      "points": 4,
+      "radius": 1,
+      "shape": "star",
+      "softness": 0.03,
+      "thickness": 0.07
+     },
+     {
+      "id": "g",
+      "op": "shape",
+      "radius": 0.32,
+      "shape": "glow",
+      "thickness": 1.2
+     },
+     {
+      "a": "star",
+      "b": "g",
+      "fn": "max",
+      "id": "body",
+      "op": "math"
+     },
+     {
+      "distance": 0.3,
+      "id": "soft",
+      "op": "depth_fade"
+     },
+     {
+      "a": "body",
+      "b": "soft",
+      "fn": "multiply",
+      "id": "a",
+      "op": "math"
+     },
+     {
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        0.9,
+        "$core"
+       ]
+      ],
+      "id": "ramp",
+      "in": "body",
+      "op": "gradient_map"
+     }
+    ]
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.5,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "position": [
+    6.65,
+    1.15,
+    1.0
+   ],
+   "role": "glow",
+   "rotation": [
+    0,
+    0,
+    12
+   ],
+   "size": {
+    "curve": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.15,
+      2.4
+     ],
+     [
+      1,
+      1.2
+     ]
+    ],
+    "ease": "out"
+   },
+   "start": 0,
+   "type": "sprite"
+  },
+  {
+   "id": "boom_flame",
+   "type": "sprite",
+   "role": "core",
+   "start": 0,
+   "life": 0.5,
+   "comment": "Hand-drawn explosion body: KanaWorks SAKUGA fire_impact_01 flipbook (8x8, 64 frames, 45fps, first 22 frames).",
+   "position": [
+    6.65,
+    1.15,
+    1.0
+   ],
+   "size": [
+    4.5,
+    4.5
+   ],
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.7,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_boom",
+      "fps": 45,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 22
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.5
+   }
+  },
+  {
+   "comment": "The explosion body: white-hot core swelling out, burning white to orange to red.",
+   "id": "hit_ball",
+   "life": 0.5,
+   "material": {
+    "alpha": "body",
+    "color": "ramp",
+    "emission": 4,
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 0.6,
+      "thickness": 1.2
+     },
+     {
+      "id": "star",
+      "op": "shape",
+      "shape": "star",
+      "points": 4,
+      "radius": 1.0,
+      "thickness": 0.1,
+      "softness": 0.03
+     },
+     {
+      "id": "body",
+      "op": "math",
+      "fn": "max",
+      "a": "g",
+      "b": "star"
+     },
+     {
+      "id": "cool",
+      "op": "remap",
+      "in": "life",
+      "from": [
+       0,
+       1
+      ],
+      "to": [
+       1,
+       0.4
+      ]
+     },
+     {
+      "id": "hot",
+      "op": "math",
+      "fn": "multiply",
+      "a": "body",
+      "b": "cool"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "hot",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ]
+     }
+    ]
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.6,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "position": [
+    6.65,
+    1.15,
+    1.0
+   ],
+   "role": "core",
+   "size": {
+    "curve": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.25,
+      2.0
+     ],
+     [
+      1,
+      1.4
+     ]
+    ],
+    "ease": "out"
+   },
+   "start": 0,
+   "type": "sprite"
+  },
+  {
+   "comment": "A camera-facing shockwave ring that breaks into arcs as it grows.",
+   "id": "hit_ring",
+   "life": 0.45,
+   "material": {
+    "alpha": "a",
+    "color": {
+     "curve": [
+      [
+       0,
+       "$accent"
+      ],
+      [
+       0.3,
+       "$primary"
+      ],
+      [
+       1,
+       "$secondary"
+      ]
+     ]
+    },
+    "depth_test": false,
+    "emission": 3,
+    "nodes": [
+     {
+      "id": "pol",
+      "op": "polar"
+     },
+     {
+      "axis": "v",
+      "end": 0.9,
+      "feather_end": 0.03,
+      "feather_start": 0.1,
+      "id": "front",
+      "op": "mask",
+      "start": {
+       "curve": [
+        [
+         0,
+         0.55
+        ],
+        [
+         1,
+         0.86
+        ]
+       ],
+       "ease": "out"
+      },
+      "uv": "pol"
+     },
+     {
+      "id": "breakup",
+      "octaves": 2,
+      "op": "noise",
+      "scale": [
+       16,
+       2
+      ],
+      "seed": 9,
+      "uv": "pol"
+     },
+     {
+      "a": "front",
+      "b": "breakup",
+      "fn": "multiply",
+      "id": "field",
+      "op": "math"
+     },
+     {
+      "amount": {
+       "curve": [
+        [
+         0,
+         0.1
+        ],
+        [
+         1,
+         0.75
+        ]
+       ]
+      },
+      "id": "a",
+      "in": "field",
+      "op": "erode",
+      "softness": 0.1
+     }
+    ]
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.4,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "position": [
+    6.65,
+    1.15,
+    1.0
+   ],
+   "role": "core",
+   "size": {
+    "curve": [
+     [
+      0,
+      0.4
+     ],
+     [
+      1,
+      3.4
+     ]
+    ],
+    "ease": "expo_out"
+   },
+   "start": 0.005,
+   "type": "sprite"
+  },
+  {
+   "amount": {
+    "curve": [
+     [
+      0,
+      0.05
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "id": "hit_bend",
+   "life": 0.45,
+   "material": {
+    "depth_test": false,
+    "nodes": [
+     {
+      "id": "r",
+      "op": "shape",
+      "radius": 0.8,
+      "shape": "ring",
+      "softness": 0.12,
+      "thickness": 0.2
+     }
+    ]
+   },
+   "position": [
+    6.65,
+    1.15,
+    1.0
+   ],
+   "role": "distortion",
+   "size": {
+    "curve": [
+     [
+      0,
+      0.4
+     ],
+     [
+      1,
+      3.0
+     ]
+    ],
+    "ease": "expo_out"
+   },
+   "start": 0.005,
+   "type": "distortion"
+  },
+  {
+   "color": [
+    [
+     0,
+     "$core"
+    ],
+    [
+     0.35,
+     "$primary"
+    ],
+    [
+     1,
+     "$secondary"
+    ]
+   ],
+   "comment": "Secondary: 90 sparks out of the impact, hanging on drag and falling.",
+   "count": 90,
+   "drag": 5,
+   "emission": 4.5,
+   "emit_shape": "sphere",
+   "emit_size": [
+    0.12,
+    0,
+    0
+   ],
+   "gravity": -7,
+   "id": "hit_sparks",
+   "lifetime": [
+    0.35,
+    0.65
+   ],
+   "position": [
+    6.65,
+    1.15,
+    1.0
+   ],
+   "radial": 1,
+   "role": "sparks",
+   "seed": 21,
+   "shape": "spark",
+   "size": [
+    0.03,
+    0.07
+   ],
+   "speed": [
+    6,
+    16
+   ],
+   "start": 0,
+   "stretch": 0.04,
+   "type": "burst"
+  },
+  {
+   "color": [
+    [
+     0,
+     "$core"
+    ],
+    [
+     0.4,
+     "$accent"
+    ],
+    [
+     1,
+     "$primary"
+    ]
+   ],
+   "comment": "Tertiary: soft embers drifting up from the spot as the rest fades.",
+   "count": 18,
+   "drag": 1.5,
+   "emission": 3,
+   "emit_shape": "sphere",
+   "emit_size": [
+    0.3,
+    0,
+    0
+   ],
+   "flicker": 0.5,
+   "gravity": 0.6,
+   "id": "motes",
+   "lifetime": [
+    0.4,
+    0.55
+   ],
+   "position": [
+    6.65,
+    1.15,
+    1.0
+   ],
+   "radial": 1,
+   "role": "sparks",
+   "seed": 22,
+   "size": [
+    0.04,
+    0.08
+   ],
+   "size_over_life": [
+    [
+     0,
+     0.5
+    ],
+    [
+     0.2,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "speed": [
+    0.6,
+    1.6
+   ],
+   "start": 0.1,
+   "turbulence": 0.15,
+   "type": "burst"
+  },
+  {
+   "comment": "Scorch mark where the fireball struck: burnt-red inner disc, dark outer ring, two-color alpha erosion, stays to the end of the cycle.",
+   "id": "scorch",
+   "life": 0.7,
+   "material": {
+    "alpha": "cut",
+    "color": "$secondary",
+    "emission": {
+     "curve": [
+      [
+       0,
+       1.2
+      ],
+      [
+       1,
+       0.8
+      ]
+     ]
+    },
+    "nodes": [
+     {
+      "id": "ring",
+      "op": "shape",
+      "radius": 0.85,
+      "shape": "ring",
+      "softness": 0.04,
+      "thickness": 0.08
+     },
+     {
+      "id": "inner",
+      "op": "shape",
+      "radius": 0.85,
+      "shape": "glow",
+      "thickness": 0.7
+     },
+     {
+      "id": "erode_n",
+      "octaves": 2,
+      "op": "noise",
+      "scale": [
+       6,
+       6
+      ],
+      "seed": 3
+     },
+     {
+      "from": [
+       0.25,
+       0.75
+      ],
+      "id": "ragged",
+      "in": "erode_n",
+      "op": "remap",
+      "to": [
+       0.5,
+       1
+      ]
+     },
+     {
+      "a": "ring",
+      "b": "inner",
+      "fn": "max",
+      "id": "body",
+      "op": "math"
+     },
+     {
+      "a": "body",
+      "b": "ragged",
+      "fn": "multiply",
+      "id": "cut",
+      "op": "math"
+     },
+     {
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.4,
+        "$secondary"
+       ],
+       [
+        0.7,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ],
+      "id": "ramp",
+      "in": "body",
+      "op": "gradient_map"
+     }
+    ]
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      1
+     ],
+     [
+      0.7,
+      0.9
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "out"
+   },
+   "position": [
+    6.65,
+    0,
+    1.0
+   ],
+   "role": "ground",
+   "size": [
+    3.4,
+    0.6,
+    3.4
+   ],
+   "start": 0,
+   "type": "decal"
+  }
+ ],
+ "name": "fireball_impact",
+ "palette": {
+  "accent": "#ff7a2e",
+  "core": "#ffffff",
+  "dark": "#0a0a0a",
+  "primary": "#ffc23d",
+  "secondary": "#ff4d12"
+ },
+ "preview": {
+  "center": [
+   6.65,
+   1.0,
+   0
+  ],
+  "extent": 4.0,
+  "ground": 0
+ },
+ "space": "3d",
+ "style": "anime",
+ "assets": {
+  "sakuga_boom": {
+   "path": "res://textures/sakuga_impact.png",
+   "tiles": "none"
+  }
+ }
+}

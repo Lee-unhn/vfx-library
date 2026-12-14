@@ -1,0 +1,954 @@
+{
+ "comment": "PROMPT: Anime hand-drawn fireball, Mika Mobile Fireball VFX Breakdown style, orange-yellow-black high contrast, isometric 2.5D. Beats: 0.40-1.10 flight, 0.7 s, teardrop fireball with tongues flies straight from the mage hands (-6.65, 1.15) to the dummy chest (6.65, 1.15), flaming ring around it, heat distortion shimmer, ribbon trail with noise streaks, sparks left hanging behind. Fireball v9 prompt-driven, maneki-vfx.",
+ "duration": 0.7,
+ "events": [
+  {
+   "at": 0.0,
+   "name": "launch",
+   "type": "cue"
+  }
+ ],
+ "format": "maneki-vfx/0",
+ "glow": {
+  "bloom": 0.05,
+  "intensity": 0.9,
+  "threshold": 1.0
+ },
+ "layers": [
+  {
+   "attenuation": 1.6,
+   "color": "$primary",
+   "energy": {
+    "curve": [
+     [
+      0,
+      1.0
+     ],
+     [
+      0.5,
+      1.3
+     ],
+     [
+      1,
+      1.3
+     ]
+    ]
+   },
+   "flicker": 0.2,
+   "flicker_rate": 18,
+   "id": "head_light",
+   "life": 0.7,
+   "position": {
+    "curve": [
+     [
+      0,
+      [
+       -6.65,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      1,
+      [
+       6.65,
+       1.15,
+       1.0
+      ]
+     ]
+    ]
+   },
+   "range": 3.0,
+   "role": "light",
+   "start": 0,
+   "type": "light"
+  },
+  {
+   "id": "head_halo",
+   "life": 0.7,
+   "material": {
+    "alpha": "g",
+    "color": "$primary",
+    "emission": 1.2,
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "radius": 1,
+      "shape": "glow",
+      "thickness": 0.35
+     }
+    ]
+   },
+   "position": {
+    "curve": [
+     [
+      0,
+      [
+       -6.65,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      1,
+      [
+       6.65,
+       1.15,
+       1.0
+      ]
+     ]
+    ]
+   },
+   "role": "glow",
+   "size": {
+    "curve": [
+     [
+      0,
+      1.8
+     ],
+     [
+      0.5,
+      2.2
+     ],
+     [
+      1,
+      2.2
+     ]
+    ]
+   },
+   "start": 0,
+   "type": "sprite"
+  },
+  {
+   "id": "head_flame",
+   "type": "sprite",
+   "role": "core",
+   "start": 0,
+   "life": 0.7,
+   "comment": "Hand-drawn flame body: KanaWorks SAKUGA fire_projectile_01 flipbook (8x5, 40 frames, 30fps), the one thing shader shapes cannot draw.",
+   "position": {
+    "curve": [
+     [
+      0,
+      [
+       -6.65,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      1,
+      [
+       6.65,
+       1.15,
+       1.0
+      ]
+     ]
+    ]
+   },
+   "size": [
+    2.6,
+    2.6
+   ],
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_fire",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       5
+      ],
+      "frames": 40
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.5
+   }
+  },
+  {
+   "comment": "The fireball itself: white-hot teardrop orb with a spinning four-point glint, stretched along flight.",
+   "id": "head",
+   "life": 0.7,
+   "material": {
+    "alpha": "body",
+    "color": "ramp",
+    "emission": 4,
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "radius": 0.6,
+      "shape": "glow",
+      "thickness": 1.2
+     },
+     {
+      "id": "star",
+      "op": "shape",
+      "points": 4,
+      "radius": 1.0,
+      "shape": "star",
+      "softness": 0.03,
+      "thickness": 0.1
+     },
+     {
+      "a": "g",
+      "b": "star",
+      "fn": "max",
+      "id": "body",
+      "op": "math"
+     },
+     {
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ],
+      "id": "ramp",
+      "in": "body",
+      "op": "gradient_map"
+     }
+    ]
+   },
+   "position": {
+    "curve": [
+     [
+      0,
+      [
+       -6.65,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      1,
+      [
+       6.65,
+       1.15,
+       1.0
+      ]
+     ]
+    ]
+   },
+   "role": "core",
+   "rotation": {
+    "curve": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       0,
+       360
+      ]
+     ]
+    ]
+   },
+   "scale": [
+    1.45,
+    0.92,
+    0.92
+   ],
+   "size": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.2,
+      1.4
+     ],
+     [
+      1,
+      1.4
+     ]
+    ]
+   },
+   "start": 0,
+   "type": "sprite"
+  },
+  {
+   "comment": "Flaming ring around the flying fireball, a full circle facing the camera.",
+   "id": "head_ring",
+   "life": 0.7,
+   "material": {
+    "alpha": "a",
+    "color": {
+     "curve": [
+      [
+       0,
+       "$accent"
+      ],
+      [
+       0.3,
+       "$primary"
+      ],
+      [
+       1,
+       "$secondary"
+      ]
+     ]
+    },
+    "depth_test": false,
+    "emission": 3,
+    "nodes": [
+     {
+      "id": "pol",
+      "op": "polar"
+     },
+     {
+      "axis": "v",
+      "end": 0.9,
+      "feather_end": 0.03,
+      "feather_start": 0.1,
+      "id": "front",
+      "op": "mask",
+      "start": 0.55,
+      "uv": "pol"
+     },
+     {
+      "id": "breakup",
+      "octaves": 2,
+      "op": "noise",
+      "scale": [
+       16,
+       2
+      ],
+      "seed": 9,
+      "uv": "pol"
+     },
+     {
+      "a": "front",
+      "b": "breakup",
+      "fn": "multiply",
+      "id": "field",
+      "op": "math"
+     },
+     {
+      "amount": {
+       "curve": [
+        [
+         0,
+         0.1
+        ],
+        [
+         1,
+         0.5
+        ]
+       ]
+      },
+      "id": "a",
+      "in": "field",
+      "op": "erode",
+      "softness": 0.1
+     }
+    ]
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.8,
+      1
+     ],
+     [
+      1,
+      0.8
+     ]
+    ]
+   },
+   "position": {
+    "curve": [
+     [
+      0,
+      [
+       -6.65,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      1,
+      [
+       6.65,
+       1.15,
+       1.0
+      ]
+     ]
+    ]
+   },
+   "role": "core",
+   "rotation": {
+    "curve": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       0,
+       180
+      ]
+     ]
+    ]
+   },
+   "size": {
+    "curve": [
+     [
+      0,
+      1.6
+     ],
+     [
+      0.5,
+      2.0
+     ],
+     [
+      1,
+      2.0
+     ]
+    ]
+   },
+   "start": 0,
+   "type": "sprite"
+  },
+  {
+   "comment": "Primary ribbon behind the head, white at the head through orange to red at the tail, streaked by noise flowing along it.",
+   "id": "trail_core",
+   "length": 0.15,
+   "life": 0.7,
+   "material": {
+    "alpha": "a",
+    "color": "ramp",
+    "emission": 3.2,
+    "nodes": [
+     {
+      "id": "streaks",
+      "octaves": 2,
+      "op": "noise",
+      "scale": [
+       6,
+       2
+      ],
+      "seed": 2,
+      "speed": [
+       -14,
+       0
+      ]
+     },
+     {
+      "axis": "v",
+      "end": 1,
+      "feather_end": 0.1,
+      "feather_start": 0.1,
+      "id": "edge",
+      "op": "mask",
+      "start": 0
+     },
+     {
+      "axis": "u",
+      "end": 1,
+      "feather_end": 0.1,
+      "feather_start": 0.02,
+      "id": "fade",
+      "op": "mask",
+      "start": 0
+     },
+     {
+      "a": "edge",
+      "b": "fade",
+      "fn": "multiply",
+      "id": "body",
+      "op": "math"
+     },
+     {
+      "from": [
+       0,
+       1
+      ],
+      "id": "grain",
+      "in": "streaks",
+      "op": "remap",
+      "to": [
+       0.55,
+       1
+      ]
+     },
+     {
+      "a": "body",
+      "b": "grain",
+      "fn": "multiply",
+      "id": "a",
+      "op": "math"
+     },
+     {
+      "from": [
+       0,
+       1
+      ],
+      "id": "head",
+      "in": "uv.x",
+      "op": "remap",
+      "power": 2,
+      "to": [
+       1,
+       0
+      ]
+     },
+     {
+      "a": "head",
+      "b": "edge",
+      "fn": "multiply",
+      "id": "heat",
+      "op": "math"
+     },
+     {
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.45,
+        "$primary"
+       ],
+       [
+        0.85,
+        "$core"
+       ]
+      ],
+      "id": "ramp",
+      "in": "heat",
+      "op": "gradient_map"
+     }
+    ]
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.75,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "path": {
+    "ease": "linear",
+    "points": [
+     [
+      0,
+      [
+       -6.65,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      1,
+      [
+       6.65,
+       1.15,
+       1.0
+      ]
+     ]
+    ],
+    "type": "points"
+   },
+   "role": "trail",
+   "start": 0,
+   "type": "trail",
+   "width": 0.35,
+   "width_along": [
+    [
+     0,
+     1
+    ],
+    [
+     0.3,
+     0.75
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "comment": "Wide soft glow under the core ribbon.",
+   "id": "trail_glow",
+   "length": 0.15,
+   "life": 0.7,
+   "material": {
+    "alpha": "a",
+    "color": "$secondary",
+    "emission": 1.6,
+    "nodes": [
+     {
+      "axis": "v",
+      "end": 1,
+      "feather_end": 0.1,
+      "feather_start": 0.1,
+      "id": "edge",
+      "op": "mask",
+      "start": 0
+     },
+     {
+      "id": "soft",
+      "in": "edge",
+      "op": "remap",
+      "power": 2
+     },
+     {
+      "axis": "u",
+      "end": 1,
+      "feather_end": 0.1,
+      "feather_start": 0.02,
+      "id": "fade",
+      "op": "mask",
+      "start": 0
+     },
+     {
+      "a": "soft",
+      "b": "fade",
+      "fn": "multiply",
+      "id": "a",
+      "op": "math"
+     }
+    ]
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.75,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "path": {
+    "ease": "linear",
+    "points": [
+     [
+      0,
+      [
+       -6.65,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      1,
+      [
+       6.65,
+       1.15,
+       1.0
+      ]
+     ]
+    ],
+    "type": "points"
+   },
+   "role": "trail",
+   "start": 0,
+   "type": "trail",
+   "width": 0.6,
+   "width_along": [
+    [
+     0,
+     1
+    ],
+    [
+     0.4,
+     0.7
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "color": [
+    [
+     0,
+     "$core"
+    ],
+    [
+     0.35,
+     "$primary"
+    ],
+    [
+     1,
+     "$secondary"
+    ]
+   ],
+   "comment": "Sparks shed along the flight path.",
+   "drag": 3,
+   "emission": 4,
+   "emit_shape": "sphere",
+   "emit_size": [
+    0.3,
+    0,
+    0
+   ],
+   "gravity": -3,
+   "id": "flight_sparks",
+   "life": 0.7,
+   "lifetime": [
+    0.2,
+    0.4
+   ],
+   "position": {
+    "curve": [
+     [
+      0,
+      [
+       -6.65,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      1,
+      [
+       6.65,
+       1.15,
+       1.0
+      ]
+     ]
+    ]
+   },
+   "radial": 1,
+   "rate": 55,
+   "role": "sparks",
+   "seed": 21,
+   "shape": "spark",
+   "size": [
+    0.03,
+    0.07
+   ],
+   "speed": [
+    1,
+    4
+   ],
+   "start": 0.05,
+   "stretch": 0.04,
+   "type": "burst"
+  },
+  {
+   "amount": 0.05,
+   "id": "flight_haze",
+   "life": 0.7,
+   "material": {
+    "depth_test": false,
+    "nodes": [
+     {
+      "id": "r",
+      "op": "shape",
+      "radius": 0.8,
+      "shape": "ring",
+      "softness": 0.15,
+      "thickness": 0.4
+     }
+    ]
+   },
+   "position": {
+    "curve": [
+     [
+      0,
+      [
+       -6.65,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       1.15,
+       1.0
+      ]
+     ],
+     [
+      1,
+      [
+       6.65,
+       1.15,
+       1.0
+      ]
+     ]
+    ]
+   },
+   "role": "distortion",
+   "size": 2.4,
+   "start": 0,
+   "type": "distortion"
+  }
+ ],
+ "name": "fireball_flight",
+ "palette": {
+  "accent": "#ff7a2e",
+  "core": "#ffffff",
+  "dark": "#0a0a0a",
+  "primary": "#ffc23d",
+  "secondary": "#ff4d12"
+ },
+ "preview": {
+  "center": [
+   0,
+   1.15,
+   0
+  ],
+  "extent": 7.0,
+  "ground": 0
+ },
+ "space": "3d",
+ "style": "anime",
+ "assets": {
+  "sakuga_fire": {
+   "path": "res://textures/sakuga_projectile.png",
+   "tiles": "none"
+  }
+ }
+}
