@@ -1,1 +1,594 @@
-{"engine_tested":"Godot 4.7","flipbook":{"fps":24,"frames":16,"grid":"4x4","size_px":512},"how_made":"貼圖是 ember-graveyard 網頁版用程式匯出的 flipbook 貼圖（scripts/export_atlas.mjs），Godot 範例把網頁版的粒子參數照表重建","id":"01","layers":[{"blend":"add","duration_s":0.7,"file":"assets/flame.png","role":"火球核心火焰：3 張 flame flipbook 疊加，大小 0.7–1.05，邊飛邊轉；軌跡與火舌也用這張貼圖","start_s":0.0},{"blend":"add","duration_s":0.7,"file":"assets/glow.png","role":"柔和光暈：火球跟著跑的光點，大小 2.6；命中瞬間的閃光與飛濺火星也用這張貼圖","start_s":0.0},{"blend":"add","duration_s":0.62,"file":"assets/explosion.png","role":"命中爆炸：3 張 flipbook 一次播完，大小 2.5 放大到 3.7","start_s":0.7},{"blend":"mix","duration_s":1.8,"file":"assets/smoke.png","role":"爆炸後的煙霧：6 團往上飄，大小 1.4 放大到 3.6，透明度 0.55 淡出；這層用一般混色，不是加法","start_s":0.7}],"name":"烈焰火球","notes":["flipbook fps 24 是核心火焰的速率（main.gd：anim 24.0/16.0，即每秒 1.5 圈 × 16 格；網頁版註解寫核心 24/30/20 fps），軌跡與火舌的速率不同，README 未寫統一建議值","火球從左飛到右 0.7 秒後命中爆炸，爆炸與煙霧從 0.7 秒開始；整個循環 1.8 秒"],"params":[{"meaning":"火球飛行速度","name":"SPEED","unit":"單位/秒","value":19.0},{"meaning":"命中前飛行時間","name":"FLIGHT","unit":"秒","value":0.7},{"meaning":"一次完整循環多久","name":"LOOP","unit":"秒","value":1.8}]}
+{
+  "engine_tested": "Godot 4.7",
+  "flipbook": {
+    "fps": 24,
+    "frames": 16,
+    "grid": "4x4",
+    "size_px": 512
+  },
+  "how_made": "v8 TOOLS 五工具重製（2026-12-14）：v7 的 1.8 秒時間軸、KanaWorks 手繪三件套、2.5D 分層、等角視角、雙手托火球、火焰環、焦痕全部保留，只修 v7 的四個缺點：(1) 火焰環改 billboard 完美圓環（Krita ring_v8.png）＋Pyrolux pyrolux_ring.gdshader 相機向擴張環，不再是被球蓋住的平放 torus；(2) 雙手左右＋前後分開（右 z+0.58／左 z-0.48、角度差 0.48 rad、左袖改亮紫、左右各一顆手心光球）；(3) 熱扭曲改 GODOT-VFX-LIBRARY heat_distortion 的 spatial 改寫版（noise 扭曲＋Krita 波浪亮紋 heat_haze.png，靜格也看得出彎曲）；(4) 焰尾改 Pyrolux Fire3D 火舌（z 轉 90 度朝後）＋三片靜態火舌 quad＋GODOT-VFX-LIBRARY fireball_trail 的 3D 版，靜格也有舌形。另加 Pyrolux pyrolux_scorch 焦痕、pyrolux_ring 命中衝擊環、Krita 新魔法陣內環 circle_inner_v8。Blender Cycles 渲染火球＋圓環等角參考圖驗證環形。錄製 5 次（take 1 環太大蓋住法師／尾巴變雷射光／焦痕暗漬；take 2 環退到法師身後、焦痕收淡；take 3 火焰帶隱藏；take 4 火舌平行線→改單點簇；take 5 尾部分身縮小貼近本體）。最終檔 01-fireball-v8-tools.mp4，Godot 4.7 實錄 Compatibility/OpenGL，960x540、30fps、7.2 秒、4 個循環。",
+  "id": "01",
+  "layers": [
+    {
+      "blend": "add",
+      "depth_z": -12.0,
+      "duration_s": 7.2,
+      "file": "assets/glow.png",
+      "parallax": "0.39",
+      "role": "A 遠景背景：5 團遠方火光（直徑 7-10、透明度 0.16-0.22）＋ 2 片暗煙剪影，動得最慢"
+    },
+    {
+      "blend": "mix",
+      "depth_z": -12.0,
+      "duration_s": 7.2,
+      "file": "assets/smoke.png",
+      "parallax": "0.39",
+      "role": "A 遠景背景：暗煙剪影（13x7、深灰 0.32），遠景的山形暗部"
+    },
+    {
+      "blend": "add",
+      "depth_z": -4.0,
+      "duration_s": 7.2,
+      "file": "assets/glow.png",
+      "parallax": "0.65",
+      "role": "A/B 之間中遠景光暈：直徑 9、透明度 0.16，跟著火球 x 跑"
+    },
+    {
+      "blend": "add",
+      "depth_z": 0.0,
+      "duration_s": 1.8,
+      "file": "assets/rune_circle.png",
+      "parallax": "1.00",
+      "role": "B 地面魔法陣外環：16 格 flipbook（shader 逐格播），v5 放大到 6.4；發射後 0.45 秒收到 0.30 殘光、留到命中、命中後 0.7 秒淡出"
+    },
+    {
+      "blend": "add",
+      "depth_z": 0.0,
+      "duration_s": 1.8,
+      "file": "assets/circle_inner.png",
+      "parallax": "1.00",
+      "role": "B 地面魔法陣內環：三角 + 內圈 + 頂點亮點，v5 放大到 4.0，逆時針轉，殘光同外環"
+    },
+    {
+      "blend": "add",
+      "depth_z": 0.0,
+      "duration_s": 1.8,
+      "file": "assets/ground_glow.png",
+      "parallax": "1.00",
+      "role": "B 詠唱期地面光池：v5 放大到 5.0x3.2，殘光同法陣；另有飛行期地面反光（透明度 0.28，命中後留在命中點擴大淡出）"
+    },
+    {
+      "blend": "add",
+      "depth_z": 0.0,
+      "duration_s": 0.27,
+      "file": "assets/pillar_tex.png",
+      "parallax": "1.00",
+      "role": "B 光柱：0.28 秒起沖天，發射後 0.15 秒收掉（不變）"
+    },
+    {
+      "blend": "add",
+      "depth_z": 1.0,
+      "duration_s": 1.1,
+      "file": "assets/core.png",
+      "parallax": "1.15",
+      "role": "C v6 已停用：core 程式貼圖聚能球／白熱核心改由手繪 fire_charge_01 quad 擔任（詠唱期第 6–17 格），見 source.files"
+    },
+    {
+      "blend": "add",
+      "depth_z": 1.0,
+      "duration_s": 0.7,
+      "file": "assets/flame.png",
+      "parallax": "1.15",
+      "role": "C v6 已停用：v5 程式畫淚滴火球（拉長球體＋尖端錐）改由手繪 fire_projectile_01 quad＋拖尾分身擔任，見 source.files"
+    },
+    {
+      "blend": "add",
+      "depth_z": 1.0,
+      "duration_s": 1.4,
+      "file": "assets/glow.png",
+      "parallax": "1.15",
+      "role": "C 光暈：火球跟著跑的光點 4.2；命中閃光 8→10.4（v5 由 0.14 秒延到 0.20 秒）；衝擊環 5→11；大火星 24 顆"
+    },
+    {
+      "blend": "add",
+      "depth_z": 1.0,
+      "duration_s": 1.4,
+      "file": "assets/sparks.png",
+      "parallax": "1.15",
+      "role": "C 散射：繞陣火星（詠唱期）＋飛行散射火星 55/s；命中爆炸散射 90 顆＋餘燼 26 顆緩升"
+    },
+    {
+      "blend": "add",
+      "depth_z": 1.0,
+      "duration_s": 0.62,
+      "file": "assets/explosion.png",
+      "parallax": "1.15",
+      "role": "C v6 已停用：v3 程式畫爆炸 flipbook 改由手繪 fire_impact_01 quad 擔任（45fps 播 0–21 格，7.0 放大到 9.4），見 source.files"
+    },
+    {
+      "blend": "mix",
+      "depth_z": 1.0,
+      "duration_s": 1.8,
+      "file": "assets/smoke.png",
+      "parallax": "1.15",
+      "role": "C 爆炸後的煙霧：6 團＋第二層 5 團往上飄；v5 透明度降到 0.32/0.22、改環形發射（環半徑 2.2/1.8），煙繞著爆炸、不蓋住命中核心"
+    },
+    {
+      "blend": "add",
+      "depth_z": 3.0,
+      "duration_s": 7.2,
+      "file": "assets/sparks.png",
+      "parallax": "1.63",
+      "role": "D 近景火星散射：發射器錨點跟著火球 x 跑，55/s、顆粒 0.35-0.85，又大又近、橫移最明顯"
+    },
+    {
+      "blend": "add",
+      "depth_z": 3.0,
+      "duration_s": 7.2,
+      "file": "assets/glow.png",
+      "parallax": "1.63",
+      "role": "D 火球自帶前景光暈：直徑 6、透明度 0.22，掛在火球上、z 再 +2.0"
+    },
+    {
+      "blend": "mix",
+      "depth_z": 4.5,
+      "duration_s": 7.2,
+      "file": "assets/smoke.png",
+      "parallax": "2.29",
+      "role": "E 前景煙霧：畫面上緣 3 團＋下緣 2 團大煙（3.4-4.6 寬、透明度 0.26-0.30），鏡頭跟著火球走時快速掃過畫面邊緣，動得最快"
+    },
+    {
+      "blend": "mix",
+      "depth_z": 1.0,
+      "duration_s": 1.1,
+      "file": "assets-sakuga/fire_projectile_01.png",
+      "parallax": "1.15",
+      "role": "C v6 手繪飛行火球：40 格 8x5 循環，quad 3.4、x 拉 1.7／y 壓 0.85（疊 ball 的 1.15 倍）；拖尾分身 1.7、x 拉 2.0／y 壓 0.6、錯 13 格、透明度 0.5，位置 -1.5 貼近本體後緣"
+    },
+    {
+      "blend": "mix",
+      "depth_z": 1.0,
+      "duration_s": 0.4,
+      "file": "assets-sakuga/fire_charge_01.png",
+      "parallax": "1.15",
+      "role": "B/C v6 手繪詠唱聚能：64 格 8x8，0.40 秒播第 6–17 格，quad 3.6、由 0.6 長到 1.3 倍"
+    },
+    {
+      "blend": "mix",
+      "depth_z": 1.5,
+      "duration_s": 0.7,
+      "file": "assets-sakuga/fire_impact_01.png",
+      "parallax": "1.15",
+      "role": "C v6 手繪命中爆炸：64 格 8x8，45fps 播 0–21 格，quad 7.0 放大到 9.4，後 0.2 秒淡出；命中閃光已縮小讓星芒看得見"
+    },
+    {
+      "blend": "add",
+      "depth_z": 1.0,
+      "duration_s": 1.1,
+      "file": "(程式) 素色亮橘圓環",
+      "parallax": "1.15",
+      "role": "C v7 火焰環：TorusMesh 內徑 3.0／外徑 3.45，朝向鏡頭，詠唱＋飛行期繞火球轉，命中後收掉；環比火球 quad 大才露得出來"
+    },
+    {
+      "blend": "mix",
+      "depth_z": 0.0,
+      "duration_s": 0.7,
+      "file": "(程式畫 256x256 焦痕貼圖)",
+      "parallax": "1.00",
+      "role": "B v7 地面焦痕：命中點 5.2 盤，程式畫雙色（內燒紅 0.95,0.45,0.08／中焦褐／外棕邊不規則侵蝕），命中後 0.2 秒內由淡變濃、留到循環結束；另加亮橘環（內徑 2.1／外徑 2.45）＋內燒紅光池"
+    },
+    {
+      "blend": "add",
+      "depth_z": 1.0,
+      "duration_s": 1.1,
+      "file": "assets/glow.png",
+      "parallax": "1.15",
+      "role": "C v7 熱扭曲：加法光暈 quad 6.0，掛火球上，每格縮放 1±0.12、旋轉、透明度 0.16-0.24 脈動，像熱氣在晃；shader 版因在畫面裡變暗色方框已刪除"
+    },
+    {
+      "blend": "add",
+      "depth_z": 1.0,
+      "duration_s": 0.7,
+      "file": "assets/flame.png",
+      "parallax": "1.15",
+      "role": "C v7 UV 平移焰尾：火球後方 5.5x1.8 火焰帶，StandardMaterial 加法，uv1_scale x2，_process 每格 uv1_offset.x -= t*1.2 捲動；shader 版已刪除"
+    },
+    {
+      "blend": "mix",
+      "depth_z": 0.6,
+      "duration_s": 1.8,
+      "file": "(程式幾何)",
+      "parallax": "1.00",
+      "role": "B v7 雙手托火球：法師改站 x=-7.9（靠近火球起點），雙臂同時抬到胸前合攏（右 1.50／左 1.32 rad），雙手之間手心光球；藍色圍巾＋棕髮（Mika Agate）"
+    },
+    {
+      "blend": "mix",
+      "depth_z": 0.3,
+      "duration_s": 1.8,
+      "file": "godot-v8/textures/ring_v8.png",
+      "parallax": "1.15",
+      "role": "v8 火焰環 billboard：Krita 畫的完美圓環（外緣火舌＋內細環＋8 菱形刻度），永遠朝向相機，直徑 6.8，詠唱 0.70→1.00 倍、飛行跟著球，z 退 0.7 在法師身後"
+    },
+    {
+      "blend": "premul",
+      "depth_z": 0.3,
+      "duration_s": 1.8,
+      "file": "addons/pyrolux_fx/shaders/pyrolux_ring.gdshader",
+      "parallax": "1.15",
+      "role": "v8 火焰環第二層：Pyrolux ring shader（facing=1 相機向、kind=0 熱環、radius 3.0、0.55 秒擴張脈動），跟著球"
+    },
+    {
+      "blend": "add",
+      "depth_z": 1.0,
+      "duration_s": 1.8,
+      "file": "godot-v8/textures/heat_haze.png",
+      "parallax": "1.15",
+      "role": "v8 熱扭曲：GODOT-VFX-LIBRARY heat_distortion 改寫 spatial 版（noise_v8 扭曲 UV＋波浪亮紋，distortion 0.07／速度 3.0），5.0x6.5 billboard 在球前，詠唱＋飛行期；命中後焦痕上方另有一片 3.5x2.6 上升熱浪"
+    },
+    {
+      "blend": "premul",
+      "depth_z": 1.0,
+      "duration_s": 0.7,
+      "file": "addons/pyrolux_fx/nodes_3d/pyrolux_fire_3d.gd",
+      "parallax": "1.15",
+      "role": "v8 焰尾：Pyrolux Fire3D（POINT 單點、5 條舌、長 1.2、寬 0.7，z 轉 90 度朝 -X，球速 19 的 em_velocity 再往後帶），發射時點燃、命中收掉"
+    },
+    {
+      "blend": "add",
+      "depth_z": 1.0,
+      "duration_s": 0.7,
+      "file": "godot-v8/textures/flame.png",
+      "parallax": "1.15",
+      "role": "v8 焰尾靜態火舌：三片單格 flame quad（2.0/1.7/1.4，錯開 -2.2/-3.1/-3.9），靜格也有三道舌形"
+    },
+    {
+      "blend": "add",
+      "depth_z": 1.0,
+      "duration_s": 0.7,
+      "file": "godot-vfx-library fireball_trail.tscn (3D port)",
+      "parallax": "1.15",
+      "role": "v8 拖尾：GODOT-VFX-LIBRARY fireball_trail.tscn 的 3D 版（同四段漸層白黃→橘→紅→透明、20 顆／0.5 秒／擴散 30 度），GPUParticles3D 世界座標拖在球後"
+    },
+    {
+      "blend": "premul",
+      "depth_z": 0.0,
+      "duration_s": 0.7,
+      "file": "addons/pyrolux_fx/shaders/pyrolux_scorch.gdshader",
+      "parallax": "1.00",
+      "role": "v8 焦痕 shader 層：Pyrolux scorch（radius 2.0、darkness 0.15、不規則邊＋冷卻餘燼），疊在 v7 棕紅焦盤＋亮橘環之上"
+    },
+    {
+      "blend": "premul",
+      "depth_z": 1.15,
+      "duration_s": 0.6,
+      "file": "addons/pyrolux_fx/shaders/pyrolux_ring.gdshader",
+      "parallax": "1.15",
+      "role": "v8 命中衝擊環：Pyrolux ring shader（facing=1、radius 3.2、expand 5.0、0.6 秒擴張淡出），命中點相機向"
+    },
+    {
+      "blend": "add",
+      "depth_z": 0.0,
+      "duration_s": 1.8,
+      "file": "godot-v8/textures/circle_inner_v8.png",
+      "parallax": "1.00",
+      "role": "v8 魔法陣內環：Krita 重畫（三角＋內圈＋12 符文刻度更銳利），取代 v7 的 circle_inner.png，逆時針轉"
+    }
+  ],
+  "name": "烈焰火球",
+  "notes": [
+    "v7 是最後一次嘗試（李昀翰 2026-12-14 00:42 決定）：如果 v7 還是不行，就不要再改了，改把需求寫成 .md 給 GPT 做。",
+    "v7 時間軸不變（循環 1.8 秒）：0.00-0.40 詠唱（法陣＋雙手托火球＋火焰環＋聚能）、0.40 發射、0.40-1.10 飛行、1.10 命中爆炸、1.10-1.80 散射＋焦痕留存",
+    "v7 三格抽查（take 3，0.2／0.8／1.5 秒）：詠唱法陣佔滿畫面寬度、橢圓形、符文清楚，法師左邊藍圍巾可見；飛行手繪火球大而清楚，火球上方一道亮橘弧光（火焰環露出部分），暗色方框已消失；命中 1.5 秒手繪星芒大爆發，假人傾倒，焦痕橘環＋棕紅焦盤清楚留在假人腳下",
+    "v7 仍粗糙之處（誠實記錄）：火焰環不是完美正圓——火球 quad 橫向拉長（1.7x），環的左右被本體擋住，只剩上下弧光，看起來像一道豎起的亮橘光弧；雙手從等角角度看仍部分重疊，不如正面特寫清楚；1.2 秒命中瞬間爆炸還在長大，要到 1.5 秒星芒才最盛；循環尾段約 0.5 秒仍偏暗",
+    "v7 修掉的問題：take 1 的扭曲／UV 平移 shader quad 在畫面裡變成一塊暗色方框（飛行期火球後方），take 2 改成 StandardMaterial 加法材質（光暈脈動＋uv1_offset 捲動）後方框消失；take 1 焦痕是焦黑盤、在黑地上完全看不見，take 2 改成棕邊＋燒紅內心＋亮橘環後才看見；take 1-2 火焰環半徑 1.9-2.35 小於火球 quad，被本體完全蓋住，take 3 加大到 3.0/3.45 才露出",
+    "v7 授權：影片仍含 KanaWorks SAKUGA 手繪素材，公開使用須署名 VFX: KanaWorks_AI (@KanaWorks_AI)，素材不得以素材包形式再發佈；角色／假人／焦痕／圓環是程式畫的幾何體，無授權問題；Mika Mobile 影片只作風格參考，沒有抄它的圖或程式",
+    "02-06 完全沒動；沒有推 GitHub；沒有發主文；v6 檔案（01-fireball-v6-sakuga.mp4、01-fireball-v6-character.mp4）原封不動",
+    "v6 時間軸不變（循環 1.8 秒）：0.00–0.40 詠唱（法陣＋手繪聚能旋火＋光柱），0.40 發射，0.40–1.10 飛行，1.10 命中爆炸，1.10–1.80 散射＋餘燼＋煙霧散去",
+    "v6 手繪三件套：詠唱聚能 fire_charge_01 播第 6–17 格（0.40 秒，成形旋火）、飛行火球 fire_projectile_01 30fps 循環（40 格）＋錯 13 格的拖尾分身、命中爆炸 fire_impact_01 以 45fps 播 0–21 格（星芒在第 13–16 格最盛）",
+    "v6r2 修正（take 1 抽查發現三問題後重錄）：拖尾分身由 2.4 縮到 1.7、壓扁 0.6、貼近本體後緣；聚能由 3.0 放大到 3.6、改播第 6–17 格；命中閃光由 8.0/0.9/0.20 秒縮到 6.0/0.6/0.12 秒、爆炸 quad 放大到 7.0 並 z+0.5 朝向相機、改 45fps 播，星芒才蓋得過閃光",
+    "v6 抽查通過（take 2，0.2／0.8／1.2／1.5 秒格）：法陣大而清楚；詠唱聚能是明顯的手繪旋火＋火舌；命中 1.2 秒是亮爆＋90 顆散射火星四射、1.5 秒是手繪星芒碎片大爆發",
+    "v6 仍粗糙之處（誠實記錄）：飛行期火球亮核看起來仍偏圓（約 1.3:1），拖尾分身仍像一顆較小的火球跟在後面、不像收尖的焰尾——手繪 sheet 單格本身就是圓球＋圓形光暈，拉長 quad 也只能拉到這樣；下一版可試 fire_projectile_03（meteor 風格）或把拖尾改成單格拉伸的焰舌。另：循環尾段約 0.5 秒仍只有淡煙霧與餘燼、畫面較暗（v3 原設計，未改）",
+    "v6 停用的東西：flame_body／flame_tip／flame_spike（v5 程式畫淚滴）已從 _build_ball 移除；charge_orb／core_hot／inner_flame／outer_flame／tongues／trail（flame／core 程式貼圖發射器）仍建在場景裡但永不啟動；爆炸第一個 spec（explosion 程式 flipbook）已刪除，改由 impact_quad 擔任。glow／sparks／smoke／rune_circle／circle_inner／ground_glow／pillar 維持 v3/v5 原物",
+    "新檔名教訓已落實：新影片是 01-fireball-v6-sakuga.mp4（2.7MB，960x540、30fps、216 格、7.2 秒），沒有覆蓋 01-fireball-animated.mp4（仍是 v5 內容，md5 未變）；舊版在 vfx-old-ai-previews/ 不動",
+    "02-06 完全沒動；沒有推 GitHub；沒有發主文；署名 VFX: KanaWorks_AI (@KanaWorks_AI) 必須出現在任何公開使用處（影片說明／貼文／README）",
+    "v5 時間軸（循環仍 1.8 秒、飛行仍 0.7 秒）：0.00–0.40 詠唱（魔法陣＋聚能＋光柱），0.40 發射，0.40–1.10 飛行，1.10 命中爆炸，1.10–1.80 散射＋餘燼＋煙霧散去",
+    "v5 2.5D 分層（視差係數 = 相機橫移時該層在畫面上的相對位移，火球層 = 1.00 基準；幾何值 cam_z/(cam_z-z)，cam_z 約 7.0-8.6）：A 遠景背景 z=-12 係數 0.39、A/B 間光暈 z=-4 係數 0.65、B 地面法陣 z=0 係數 1.00、C 火球本體 z=+1 係數 1.15、D 近景火星 z=+3 係數 1.63、E 前景煙霧 z=+4.5 係數 2.29；最遠與最近層移動速度差約 6 倍",
+    "v5 相機：固定側向偏移 +2.4（約 17 度斜角，靜止格也看得出前後層錯開）＋每 1.8 秒一圈的橫移（橫移 ±1.6、上下 ±0.5、推近 ±0.6）；週期 = 循環，每圈完全一樣、接點無縫；開頭 0.5 秒正好是橫移 0→+1.6 的最大段",
+    "v5 肉眼級改動（v3 對照）：火球由圓球變淚滴（拉長球體＋尖端錐＋白熱內芯＋飛行期拉長 1.15 倍）；法陣由 4.6 放大到 6.4、發射後留殘光到命中（v3 發射後 0.15 秒全暗）；火舌 70/s→120/s；遠景火光＋前景煙霧＋近景火星全部加大加亮",
+    "v5 修過的兩個問題：第一版錄製爆炸中心被一團煙蓋成灰洞（固定影格模式下隨機種子確定、兩次錄製同一位置），煙改環形發射＋降透明度後核心恢復亮白；尖端錐先用 core 貼圖出現黑色斜紋、改 flame 貼圖又跟本體同色看不見，最後改素色錐＋白熱內芯才一眼看見",
+    "v3 備份在 vfx-old-ai-previews/01-fireball-v3/（mp4、main-v3.gd、making-v3.json）；v2 備份在 vfx-old-ai-previews/01-fireball-v2/；v1 在 vfx-old-ai-previews/01-fireball-v1/",
+    "循環尾段約 0.5 秒只有淡煙霧與餘燼、畫面較暗，是原設計的時間軸，v5 未改；詠唱期聚能球仍有輕微多邊形輪廓，是 v3 粒子貼圖原有的樣子",
+    "預覽影片是 Godot 4.7 實錄（Compatibility/OpenGL 模式，非 Forward Plus 原生渲染），960x540、30fps、7.2 秒、4 個循環；v5 共錄 4 次，第 1 次 Movie Maker 相對路徑沒寫出影格、第 2 次爆炸被煙蓋、第 3 次尖端看不見，第 4 次三格抽查通過",
+    "02-06 完全沒動；沒有推 GitHub；沒有發主文",
+    "v8 三格抽查（take 5，0.2／0.8／1.5 秒）：詠唱 0.2 秒法師站在環前面、環是清楚的大拱＋圓環、法陣三角內環清楚；飛行 0.8 秒火焰環是完整正圓（billboard＋Pyrolux 內環兩層）、法師兩臂分開各伸向前、火球後方一條短亮尾＋火舌簇＋火星；命中 1.5 秒星芒散射、假人傾倒、焦痕橘環＋棕紅焦盤＋暗紅焦環留在假人腳下。",
+    "v8 錄製修掉的問題：take 1 環 8.2 太大蓋住法師、兩條火焰帶合體成雷射光、Pyrolux 焦痕 darkness 0.85 在黑地上是一大片暗漬；take 2 環退到法師身後（z-0.7）、縮到 7.6、焦痕 darkness→0.40；take 3 火焰帶隱藏（焰尾改由火舌＋舌形 quad 擔任）；take 4 火舌 DISK 盤根變 6 條平行亮線→改 POINT 單點簇，側邊熱浪帶在靜格像刮痕→隱藏；take 5 尾部分身 x 拉 2.0→1.4 貼近本體、焦痕 darkness→0.15。",
+    "v8 仍粗糙之處（誠實記錄）：熱扭曲在靜格裡仍是最弱的一項——主熱浪 quad 是柔光＋細波浪亮紋，動態看得出晃動，靜格只是一團柔光，不如環／雙手／焰尾一眼；火焰環下半部會被地面遮掉約四分之一（等角視角＋大圓環的固有問題，飛行格看是完整圓、詠唱格看是大拱）；命中 1.5 秒焦痕外圈仍有一圈暗紅環（v7 焦盤＋Pyrolux 焦痕＋煙霧疊加），看起來像焦土彈坑，不算醜但比 v7 的乾淨橘環重；循環尾段約 0.5 秒仍偏暗（v3 原設計，未改）。",
+    "v8 工具使用誠實記錄：Blender 4.0.2 Cycles CPU 渲染火球＋圓環等角參考圖（/tmp/v8-blender/ref.png），證實平放 torus 在等角視角下是橫橢圓、是 v7 環失敗的主因，改 billboard 正圓；Krita 5.2.9 AppImage 的 headless CLI 只有 --export、沒有腳本／畫圖模式，pykrita 外掛在這個 build 不會自動載入（試了 resource-location 與預設路徑皆無 marker），所以四張貼圖是 PIL 精算畫好、再用 Krita 開檔重出（--export）驗證與落檔；Godot 錄製沿用 v6/v7 方法（/tmp 複製、編輯器匯入、--rendering-driver opengl3 --write-movie --fixed-fps 30 --quit-after 216、ffmpeg 轉 mp4）。",
+    "v9 PROMPT 提示詞重做（2026-12-14）：三個 SKILL.md 全讀過，maneki-vfx 為主（JSON 寫特效→編譯 GLSL，Godot addon，MIT；底稿 magic_missile_3d 飛行＋命中、summoning_circle_3d 法陣聚能、torch_3d flipbook 火焰），effekseer-vfx-skill 只讀未用（Linux 只能作者模式、不能建置），blender-skills vfx-fx 只讀未用（烤 flipbook 流程，本次未烤片）。提示詞：Anime hand-drawn fireball, Mika Mobile Fireball VFX Breakdown style, orange-yellow-black high contrast, isometric 2.5D, two-handed mage charging a teardrop fireball with tongues between both palms, big glowing rune circle drawing itself on the ground, flaming ring around the fireball, scorch mark left on the ground, heat distortion shimmer, flight 0.7s, impact burst with 90 sparks, shockwave ring and embers。三個規格 godot-v9/vfx/fireball_charge.vfx.json（詠唱 0.4s）、fireball_flight.vfx.json（飛行 0.7s）、fireball_impact.vfx.json（命中 0.7s），validate 零錯誤零警告、render 過 contact sheet。舞台沿用 v8（等角相機、法師、假人、法陣、視差層），v8 火球本體／拖尾／爆炸／火焰環／焦痕程式層全停，改由 Maneki 規格擔任；main.gd 在 1.8 秒時間軸上依序 Vfx.spawn 三段，循環重設時 queue_free 上一圈 player。時間軸不變：0.00-0.40 詠唱、0.40 發射、0.40-1.10 飛行、1.10 命中、1.10-1.80 散射。最終檔 01-fireball-v9-prompt.mp4，Godot 4.7 實錄，960x540、30fps、7.2 秒、4 個循環，1.4MB。",
+    "v9 三格抽查（take 5，0.2／0.8／1.5 秒）vs v8：一眼就知道換了——詠唱 0.2 秒法師前是亮橘破損環＋白星＋聚能火花線（v8 是完整正圓環＋Pyrolux 內環）；飛行 0.8 秒是 KanaWorks 手繪火球本體（橘色火舌球）＋白星閃＋細紅白拖尾＋身後火花星（v8 是大手繪火球＋完整 Krita 正圓環＋短亮尾）；命中 1.2 秒大黃環＋白星＋紅焦痕環，1.5 秒暗紅星芒碎片圍著傾倒假人＋紅焦痕環（v8 是星芒碎片大爆炸＋橘環焦盤）。",
+    "v9 錄製修掉的問題：take 1 飛行拖尾 ribbon 太寬變白色雷射三角、命中 1.5 秒只剩焦痕環（爆炸層死太快）；take 2 拖尾寬 0.7→0.35、長 0.35→0.15，命中球 life 0.35→0.5、火花 lifetime 拉到 0.65；take 3 純 shader 形狀畫不出火球（頭只是白星），改 flipbook 節點接 KanaWorks 手繪：飛行接 fire_projectile_01（8x5、40 格、30fps）、命中接 fire_impact_01（8x8、前 22 格、45fps），tiles 參數在 flipbook 節點上、asset 只給 tiles none（第一次放錯位置 validate 報錯）；take 4 循環接點上一圈焦痕＋火花殘留（motes 晚發晚死拖過 1.8 秒），焦痕透明度收尾改 0、motes lifetime 縮到 0.55；take 5 再加 main.gd 循環重設 queue_free 上一圈三個 player，n54／n108 接點乾淨（v8 自己 n54 右緣也有一小撮同款殘留火花，是舞台原有現象）。",
+    "v9 仍粗糙之處（誠實記錄）：飛行格火焰環幾乎看不見——手繪火球本體蓋住小環（v8 的完整正圓環是 v9 沒有的）；命中 1.5 秒比 v8 暗、爆炸體比 v8 小（手繪星芒碎片在暗紅色階，亮度不如 v8 的亮橘星芒）；熱扭曲仍只靠 charge 層的 heat-distortion 節點，靜格看不出來（跟 v7／v8 同樣的弱項）；法師仍是幾何剪影（沿用 v8，未重畫）；循環尾段約 0.5 秒仍偏暗（v3 原設計，未改）。Maneki 的 shader 形狀（glow／star／ring）畫不出手繪火焰質感，火球／爆炸本體最終還是得接 KanaWorks 手繪 flipbook——提示詞驅動的是 JSON 規格結構，火焰質感來自手繪素材，不是純程式畫出來的。授權：maneki-vfx MIT；KanaWorks 素材公開使用須署名 VFX: KanaWorks_AI (@KanaWorks_AI)，素材不得以素材包形式再發佈。"
+  ],
+  "params": [
+    {
+      "meaning": "火球飛行速度（未改）",
+      "name": "SPEED",
+      "unit": "單位/秒",
+      "value": 19.0
+    },
+    {
+      "meaning": "命中前飛行時間（未改）",
+      "name": "FLIGHT",
+      "unit": "秒",
+      "value": 0.7
+    },
+    {
+      "meaning": "一次完整循環多久（未改）",
+      "name": "LOOP",
+      "unit": "秒",
+      "value": 1.8
+    },
+    {
+      "meaning": "v3 新增：詠唱時間（魔法陣出現→聚能→光柱→發射），算在循環開頭",
+      "name": "CAST",
+      "unit": "秒",
+      "value": 0.4
+    },
+    {
+      "meaning": "v3：命中時刻 = 發射 0.40 + 飛行 0.70",
+      "name": "HIT",
+      "unit": "秒",
+      "value": 1.1
+    },
+    {
+      "meaning": "v3 新增：命中一次爆開的散射火星數，大小 0.15–0.6、速度 4–14",
+      "name": "BURST_SPARKS",
+      "unit": "顆",
+      "value": 90
+    },
+    {
+      "meaning": "v3 新增：飛行期散射火星速率，大小 0.12–0.5",
+      "name": "FLIGHT_SPARKS",
+      "unit": "顆/秒",
+      "value": 55
+    },
+    {
+      "meaning": "v5：固定側向偏移，約 17 度斜角看場景",
+      "name": "CAM_SIDE",
+      "unit": "",
+      "value": 2.4
+    },
+    {
+      "meaning": "v5：相機每 1.8 秒一圈的橫移振幅（開頭 0.5 秒由 0 升到 +1.6）",
+      "name": "SWAY_X",
+      "unit": "",
+      "value": 1.6
+    },
+    {
+      "meaning": "v5：相機上下振幅",
+      "name": "SWAY_Y",
+      "unit": "",
+      "value": 0.5
+    },
+    {
+      "meaning": "v5：相機推近振幅",
+      "name": "SWAY_Z",
+      "unit": "",
+      "value": 0.6
+    },
+    {
+      "meaning": "v5：火球本體深度（START.z 由 0 改 +1.0）",
+      "name": "DEPTH_BALL",
+      "unit": "",
+      "value": 1.0
+    },
+    {
+      "meaning": "v5：遠景背景深度",
+      "name": "DEPTH_BG",
+      "unit": "",
+      "value": -12.0
+    },
+    {
+      "meaning": "v5：近景火星深度",
+      "name": "DEPTH_FG_SPARKS",
+      "unit": "",
+      "value": 3.0
+    },
+    {
+      "meaning": "v5：前景煙霧深度",
+      "name": "DEPTH_FG_SMOKE",
+      "unit": "",
+      "value": 4.5
+    },
+    {
+      "meaning": "v5：法陣外環直徑（由 4.6 放大）",
+      "name": "CIRCLE_OUTER",
+      "unit": "",
+      "value": 6.4
+    },
+    {
+      "meaning": "v5：法陣發射後殘光透明度（留到命中，命中後 0.7 秒淡出）",
+      "name": "CIRCLE_AFTERGLOW",
+      "unit": "",
+      "value": 0.3
+    },
+    {
+      "meaning": "v5：火舌速率（由 70/s 加大）",
+      "name": "TONGUES",
+      "unit": "顆/秒",
+      "value": 120
+    },
+    {
+      "meaning": "v5：近景火星速率",
+      "name": "FG_SPARKS",
+      "unit": "顆/秒",
+      "value": 55
+    },
+    {
+      "meaning": "v5：相機兩段式跟隨＋固定斜角＋1.8 秒一圈橫移",
+      "name": "CAMERA",
+      "unit": "",
+      "value": "詠唱期偏移 (2.4, 3.0, 8.6) 看法陣，飛行期跟隨火球偏移 (2.4, 2.2, 7.0)；再疊橫移 ±1.6、上下 ±0.5、推近 ±0.6，看向火球上方 0.9（看向目標反向抵銷部分橫移、製造剪切感）"
+    },
+    {
+      "meaning": "v6：命中爆炸手繪 flipbook 播放速度（星芒在第 13–16 格最盛，30fps 來不及在亮窗內出現）",
+      "name": "IMPACT_FPS",
+      "unit": "格/秒",
+      "value": 45
+    },
+    {
+      "meaning": "v6：拖尾分身與本體的格數差",
+      "name": "TAIL_FRAME_OFFSET",
+      "unit": "格",
+      "value": 13
+    },
+    {
+      "meaning": "v7：等角相機高度",
+      "name": "CAM_Y",
+      "unit": "",
+      "value": 8.0
+    },
+    {
+      "meaning": "v7：等角相機距離（固定看整條施放線，不跟火球跑）",
+      "name": "CAM_Z",
+      "unit": "",
+      "value": 13.0
+    },
+    {
+      "meaning": "v7：等角俯角約 30 度，相機 x 固定 -0.9",
+      "name": "CAM_X",
+      "unit": "",
+      "value": -0.9
+    },
+    {
+      "meaning": "v7：火焰環內／外徑（take 3 由 1.9/2.35 加大到 3.0/3.45 才露出）",
+      "name": "FLAME_RING",
+      "unit": "",
+      "value": "3.0/3.45"
+    },
+    {
+      "meaning": "v7：焦痕盤直徑",
+      "name": "SCORCH_SIZE",
+      "unit": "",
+      "value": 5.2
+    },
+    {
+      "meaning": "v7：焦痕由淡變濃時間",
+      "name": "SCORCH_FADE_IN",
+      "unit": "秒",
+      "value": 0.2
+    },
+    {
+      "meaning": "v7：命中爆炸 quad 放大（等角遠鏡頭下爆炸太小）",
+      "name": "IMPACT_SCALE",
+      "unit": "倍",
+      "value": 1.4
+    },
+    {
+      "meaning": "v7：詠唱聚能 quad 由 3.6 放大",
+      "name": "CHARGE_SIZE",
+      "unit": "",
+      "value": 4.5
+    },
+    {
+      "meaning": "v8：火焰環 billboard 直徑（球本體最寬約 6.6，環四邊都露出來）",
+      "name": "RING_BILLBOARD_SIZE",
+      "unit": "單位",
+      "value": 6.8
+    },
+    {
+      "meaning": "v8：Pyrolux 火焰環半徑（0.55 秒擴張脈動）",
+      "name": "RING_PYRO_RADIUS",
+      "unit": "單位",
+      "value": 3.0
+    },
+    {
+      "meaning": "v8：雙手角度差（右 1.50／左 1.02 rad，v7 只有 0.18）",
+      "name": "ARMS_ANGLE_GAP",
+      "unit": "rad",
+      "value": 0.48
+    },
+    {
+      "meaning": "v8：雙手前後距離（右 z+0.58／左 z-0.48）",
+      "name": "ARMS_Z_GAP",
+      "unit": "單位",
+      "value": 1.06
+    },
+    {
+      "meaning": "v8：熱扭曲 noise 扭曲量（GODOT-VFX-LIBRARY heat_distortion spatial 版）",
+      "name": "HAZE_DISTORTION",
+      "unit": "",
+      "value": 0.07
+    },
+    {
+      "meaning": "v8：Pyrolux 火舌數（POINT 單點、長 1.2、寬 0.7）",
+      "name": "PYRO_TONGUES",
+      "unit": "條",
+      "value": 5
+    },
+    {
+      "meaning": "v8：Pyrolux 焦痕炭黑深度（v7 焦盤之上再疊一層，0.85 太黑→0.15）",
+      "name": "SCORCH_DARKNESS",
+      "unit": "",
+      "value": 0.15
+    },
+    {
+      "meaning": "v8：Pyrolux 命中衝擊環半徑／擴張／持續",
+      "name": "SHOCK_RING",
+      "unit": "單位／秒",
+      "value": "3.2 / 5.0 / 0.6"
+    }
+  ],
+  "version": "v9-prompt",
+  "source": {
+    "name": "KanaWorks SAKUGA VFX",
+    "repo": "https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx",
+    "author": "KanaWorks_AI (@KanaWorks_AI) / Tokyo AI Visuals LLC",
+    "asset_license": "KanaWorks_AI VFX Asset License 1.0 (LICENSE.md in source/, Japanese governs; assets NOT open source)",
+    "asset_license_terms": "Free for annual gross revenue under USD 1,000,000 (personal/commercial included, modify allowed). Credit required on every use, visible: VFX: KanaWorks_AI (@KanaWorks_AI). Do NOT redistribute/sell the assets as an asset pack, do NOT claim authorship, do NOT imply endorsement. Revenue USD 1M+ needs a separate license.",
+    "code_license": "MIT",
+    "credit": "VFX: KanaWorks_AI (@KanaWorks_AI)",
+    "download_method": "raw.githubusercontent.com file fetch (curl), NOT git clone",
+    "files": [
+      {
+        "id": "fire_projectile_01",
+        "file": "assets-sakuga/fire_projectile_01.png",
+        "size_bytes": 2633827,
+        "dims": "2048x1280 RGBA",
+        "grid": "8x5",
+        "cell_px": 256,
+        "frames": 40,
+        "fps": 30,
+        "loop": true,
+        "style": "classic",
+        "pairs": "fire_charge_01 / fire_impact_01"
+      },
+      {
+        "id": "fire_impact_01",
+        "file": "assets-sakuga/fire_impact_01.png",
+        "size_bytes": 3301033,
+        "dims": "2048x2048 RGBA",
+        "grid": "8x8",
+        "cell_px": 256,
+        "frames": 64,
+        "fps": 30,
+        "loop": false,
+        "style": "classic"
+      },
+      {
+        "id": "fire_charge_01",
+        "file": "assets-sakuga/fire_charge_01.png",
+        "size_bytes": 3009624,
+        "dims": "2048x2048 RGBA",
+        "grid": "8x8",
+        "cell_px": 256,
+        "frames": 64,
+        "fps": 30,
+        "loop": false,
+        "style": "classic"
+      }
+    ],
+    "godot_addon": "godot/addons/kanaworks_sakuga_vfx exists (SakugaFlipbook3D/SakugaFlipbook2D, code MIT, Godot 4.3+); NOT used — v6 drives the sheets with its own billboard-quad + uv-offset flipbook code in main.gd (_flipbook_mat/_flip_frame) to keep the v5 timeline/camera/parallax intact",
+    "also_checked": "Pyrolux free fireball (gennai.itch.io/free-fireball-vfx-godot-4): MIT, no credit required, Godot 4.4+ tested on 4.7.2, but it is code/shader-generated with NO textures — procedural, not hand-drawn — so it was NOT used in v6/v7. v8 USES it: PyroluxFire3D (flame tongues tail), pyrolux_scorch.gdshader (scorch), pyrolux_ring.gdshader (flame ring + impact shock ring). Addon copied to godot-v8/addons/pyrolux_fx/ (220K). GODOT-VFX-LIBRARY (31 .tscn, 24 .gdshader): heat_distortion.gdshader is canvas_item — ported to a spatial shader with the same noise-distortion formula; fireball_trail.tscn is 2D CPUParticles — ported to a 3D GPUParticles3D with the same 4-stop gradient and params."
+  }
+}
