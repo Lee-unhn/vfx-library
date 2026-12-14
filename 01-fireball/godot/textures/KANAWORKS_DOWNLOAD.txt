@@ -1,0 +1,6 @@
+v9 範例需要三張 KanaWorks 手繪 flipbook 原圖，本倉庫不收錄（KanaWorks_AI VFX Asset License 1.0：須署名，不可當素材包再發佈）。
+請自行下載後放進本目錄（godot/textures/）：
+- sakuga_projectile.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/fire/fire_projectile_01/fire_projectile_01.png
+- sakuga_impact.png    <- 同上，assets/fire/fire_impact_01/fire_impact_01.png
+- sakuga_charge.png    <- 同上，assets/fire/fire_charge_01/fire_charge_01.png（v9 未用到，備用）
+使用時請署名：VFX: KanaWorks_AI (@KanaWorks_AI)
