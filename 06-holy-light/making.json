@@ -1,1 +1,308 @@
-{"engine_tested":"Godot 4.7","flipbook":{"fps":16,"frames":16,"grid":"4x4","size_px":512},"how_made":"貼圖為 512×512 4×4 flipbook，預覽影片用包裡貼圖實際算出來，8 秒","id":"06","layers":[{"blend":"add","duration_s":1.2,"file":"assets/circle.png","role":"地上法陣：金色法陣亮起長大，大小 3.2 倍，播完停在最後一格","start_s":0.0},{"blend":"add","duration_s":1.2,"file":"assets/pillar.png","role":"金色光柱：法陣亮起後沖天而起，大小 2.6 倍","start_s":0.25},{"blend":"add","duration_s":2.4,"file":"assets/sparkles.png","role":"光點粒子：像羽毛一樣往上飄，大小 3.0 倍","start_s":0.0},{"blend":"add","duration_s":2.4,"file":"assets/ring.png","role":"光環擴散：大小 4.0 倍，會呼吸、往外擴（0.85 到 1.0 倍之間縮放）","start_s":0.0}],"name":"聖光治癒","notes":["flipbook fps 16 是 README 寫的 Unity 建議值；Godot 範例裡法陣與光柱是 16 格播 1.2 秒（約 13.3 fps），光點 10 fps，光環 8 fps","貼圖為 RGB（無 alpha 通道），黑底靠加法混色當透明用","Godot 範例裡四個 Sprite2D 用預設混色；貼圖本身是黑底，設計給加法混色用"],"params":[{"meaning":"一次完整循環多久","name":"CYCLE_TIME","unit":"秒","value":2.4},{"meaning":"法陣大小（倍率）","name":"CIRCLE_SCALE","unit":"倍","value":3.2},{"meaning":"法陣亮起後多久光柱沖天","name":"PILLAR_DELAY","unit":"秒","value":0.25}]}
+{
+ "engine_tested": "Godot 4.7",
+ "flipbook": {
+  "fps": 30,
+  "frames": 64,
+  "grid": "8x8",
+  "size_px": 2048
+ },
+ "how_made": "v2 PROMPT 提示詞重做（2026-12-14，沿用 01 v9 / 02 v2 驗證過的方法）：maneki-vfx JSON 規格 vfx/holy_light.vfx.json（17 層，validate 零錯誤零警告，render 過 contact sheet），舞台沿用 01 v9（等角 2.5D 相機、法師、法陣、視差層，改金色調），假人改一個受傷盟友。時間軸（循環 1.8 秒）：0.00-0.40 詠唱（法陣＋雙手聚金光）、0.40 聖光射線手→盟友、0.45 治癒命中（KanaWorks 光柱＋手繪爆發＋聖光環＋擴散環＋光點上飄）、0.45-1.10 盟友由前傾挺直、1.10-1.80 收尾。詠唱聚能是 maneki voronoi 球＋KanaWorks light_charge_01（播第 6–14 格）；聖光射線是 maneki straight beam（glow＋core 同 seed）；命中是 KanaWorks light_column_01 光柱＋light_impact_01 手繪爆發（45fps 播 0–22 格）＋light_aura_01 聖光環＋舊 06 pillar／ring／sparkles 三張 sheet。舊版 2D、640×720、黑底四張 flipbook 疊播、沒有法師與目標；v2 是 960×540 3D 場景。錄製 2 次（take 1 舊 06 三張 RGB 貼圖在 maneki 裡沒有 alpha 通道，播成實心金色方塊，修法是 PIL 轉 RGBA、alpha＝亮度；take 2 定稿）。最終檔 06-holy-light-v2-prompt.mp4，Godot 4.7 實錄，960x540、30fps、7.2 秒、4 個循環。",
+ "id": "06",
+ "layers": [
+  {
+   "blend": "add",
+   "duration_s": 0.4,
+   "file": "textures/light_charge_01.png（KanaWorks 手繪，見 source.files）",
+   "role": "詠唱聚能手繪：8x8 flipbook，30fps 播第 6–14 格，quad 4.2，雙手之間",
+   "start_s": 0.0
+  },
+  {
+   "blend": "add",
+   "duration_s": 0.3,
+   "file": "(maneki beam 程序）",
+   "role": "聖光射線：straight beam，glow 寬 1.2→0.3＋core 寬 0.45→0.12，同 seed，0.40–0.70 手→盟友",
+   "start_s": 0.4
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.0,
+   "file": "textures/light_column_01.png（KanaWorks 手繪，見 source.files）",
+   "role": "治癒光柱：8x7 flipbook，30fps 播 0–29 格，直立 3.2x5.4，盟友腳下升起",
+   "start_s": 0.45
+  },
+  {
+   "blend": "add",
+   "duration_s": 0.5,
+   "file": "textures/light_impact_01.png（KanaWorks 手繪，見 source.files）",
+   "role": "治癒手繪爆發：8x8 flipbook，45fps 播 0–22 格，quad 5.0，盟友胸口",
+   "start_s": 0.45
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.1,
+   "file": "textures/light_aura_01.png（KanaWorks 手繪，見 source.files）",
+   "role": "聖光環：8x5 flipbook，30fps 播 0–32 格，直立 3.0x5.4，盟友腳下",
+   "start_s": 0.45
+  },
+  {
+   "blend": "add",
+   "duration_s": 0.7,
+   "file": "textures/old06_pillar.png",
+   "role": "舊 06 pillar.png 光柱底層：4x4 flipbook，30fps，2.2x5.0，盟友身上（已轉 RGBA、alpha＝亮度）",
+   "start_s": 0.45
+  },
+  {
+   "blend": "add",
+   "duration_s": 0.6,
+   "file": "textures/old06_ring.png",
+   "role": "舊 06 ring.png 擴散環：4x4 flipbook，30fps，1.5 長到 6.0，盟友胸口（已轉 RGBA、alpha＝亮度）",
+   "start_s": 0.45
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.0,
+   "file": "textures/old06_sparkles.png",
+   "role": "舊 06 sparkles.png 上飄光點：4x4 flipbook，16fps，quad 3.2，盟友身上（已轉 RGBA、alpha＝亮度）",
+   "start_s": 0.45
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.0,
+   "file": "(maneki burst 程序）",
+   "role": "治癒金色火花：30 顆，速度 2–6，往上飄（gravity -2），盟友身上；0.90 秒再一波 16 顆慢速光點",
+   "start_s": 0.45
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.8,
+   "file": "textures/rune_circle.png",
+   "role": "B 法師腳下魔法陣外環：16 格 flipbook（shader 逐格播），直徑 6.4，金色；發射後留 0.30 殘光到治癒，治癒後淡出",
+   "start_s": 0.0
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.8,
+   "file": "textures/circle_inner_v8.png",
+   "role": "B 法師腳下魔法陣內環：三角＋內圈＋刻度，金色，逆時針轉，殘光同外環",
+   "start_s": 0.0
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.8,
+   "file": "textures/rune_circle.png",
+   "role": "B 盟友腳下魔法陣外環：治癒命中才亮起（0.40–0.70 逐格亮），1.10 後淡到 0.15 留到循環結束",
+   "start_s": 0.4
+  },
+  {
+   "blend": "add",
+   "duration_s": 0.4,
+   "file": "textures/ground_glow.png",
+   "role": "B 詠唱期地面光池：5.0x3.2 金色調；另有盟友腳下治癒印記（命中後擴大淡到 0.15，留到循環結束）",
+   "start_s": 0.0
+  },
+  {
+   "blend": "add",
+   "duration_s": 0.14,
+   "file": "textures/pillar_tex.png",
+   "role": "B 光柱：0.28 秒起沖天，金色，發射後 0.15 秒收掉",
+   "start_s": 0.28
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.8,
+   "file": "textures/glow.png",
+   "role": "A 遠景背景：5 團遠方金光（直徑 7-10、透明度 0.16-0.22）＋ 2 片暗煙剪影，動得最慢；另有中遠景光暈跟著施法重心 x 跑",
+   "start_s": 0.0
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.8,
+   "file": "textures/sparks.png",
+   "role": "D 近景金色火星散射：發射器錨點跟著施法重心 x 跑，40/s、顆粒 0.35-0.85，金色調",
+   "start_s": 0.0
+  },
+  {
+   "blend": "mix",
+   "duration_s": 1.8,
+   "file": "textures/smoke.png",
+   "role": "E 前景煙霧：畫面上緣 3 團＋下緣 2 團大煙（透明度 0.26-0.30），鏡頭橫移時快速掃過畫面邊緣",
+   "start_s": 0.0
+  }
+ ],
+ "name": "聖光治癒",
+ "notes": [
+  "v2 是 01 v9 過關、02 v2 過關後第二個套用同一方法的重做（2026-12-14）：maneki-vfx 提示詞驅動 JSON 規格＋KanaWorks 手繪 flipbook＋Godot 4.7 實錄＋等角 2.5D 舞台。主文是 Claude 的工作，不寫不發；沒有推 GitHub。",
+  "舊版弱點已修：舊 Godot 範例是 2D、640×720，黑底只有 circle／pillar／ring／sparkles 四張 flipbook 疊著播，沒有法師、沒有目標、沒有場景。v2 四張貼圖全部進了 maneki 規格（盟友腳下法陣在 main.gd、光柱底層、擴散環、上飄光點），聖光本體是 KanaWorks 手繪 light 組＋maneki straight beam，不再是平面疊圖。",
+  "v2 七格抽查（take 2，0.0／0.2／0.5／0.9／1.2／1.5／3.0 秒，跟舊片同時間點比）：0.0 秒詠唱起手、法師站金色法陣上、盟友前傾虛弱（舊片同時間只有一團光暈）；0.2 秒雙手聚金光球、法陣亮起；0.5 秒聖光射線由法師手裡直衝盟友、盟友一團手繪金色爆發、盟友腳下法陣亮起（舊片同時間只有光柱＋光圈）；0.9 秒高聳金色光柱＋聖光環翅膀＋擴散環、盟友在光裡；1.2 秒盟友挺直站好、光柱收尾、光點上飄（舊片同時間只有暗淡光圈）；1.5 秒乾淨收尾、兩邊法陣微光、盟友站直；3.0 秒第二循環 1.2 秒、與第一循環一致。循環接點 1.8 秒：詠唱重新起手，只剩上一圈前景火星幾顆餘燼在右下角。",
+  "v2 錄製修掉的問題：take 1 舊 06 三張貼圖（pillar／ring／sparkles）是 RGB、沒有 alpha 通道，maneki flipbook 的 channel a 讀不到，整張 quad 變成實心金色方塊（ablation 單層 render 證實：只有 old06_sparkles 一層就出方塊；02 的舊貼圖是 RGBA 所以沒這問題）。修法：PIL 轉 RGBA、alpha＝亮度（黑底變透明），同檔名覆蓋 godot-v2/textures/ 裡的三張（本專案自有貼圖，MIT；assets/ 原檔不動）。take 2 定稿。",
+  "v2 仍粗糙之處（誠實記錄）：0.5 秒命中瞬間四層疊加（射線＋爆發＋光柱＋光環）中心過曝成一片白，盟友在最亮的約 0.2 秒裡幾乎看不見；法師仍是幾何剪影（沿用 01 v8，未重畫）；循環接點 1.8 秒右下角有幾顆上一圈前景火星餘燼未散；1.2–1.5 秒法師左側有一條暗色前景煙霧帶，邊緣偏直、看起來像一根暗柱子（沿用 01 v9 舞台的煙霧，未改）；聖光射線完全筆直均勻，近看像一把金色直尺，只持續 0.3 秒；盟友胸口的綠色靶心圈治癒後還留著（本來是受傷標記）。",
+  "v2 授權：影片含 KanaWorks SAKUGA 手繪素材（light_charge_01／light_column_01／light_impact_01／light_aura_01），公開使用須署名 VFX: KanaWorks_AI (@KanaWorks_AI)，素材不得以素材包形式再發佈——四張原圖只在 godot-v2/textures/（本機），不進公開倉庫，推 GitHub 時改下載連結作法，跟 01 v9／02 v2 一樣。maneki-vfx MIT；舊 06 四張貼圖是本專案自有；轉 RGBA 的三張是本專案貼圖的衍生，一樣 MIT。",
+  "舊版記錄（v1，2026-12-12）：貼圖為 512×512 4×4 flipbook；Godot 範例是 2D，640×720，四個 Sprite2D 加法混色循環播；舊片 06-holy-light-animated.mp4 是包裡貼圖算出來的、非 3D 實錄，640x720、30fps、7.2 秒，md5 37d2dcbce35ef9da0559173508c0f4fe，v2 未覆蓋。",
+  "舊版參數（已 superseded）：CYCLE_TIME 一次循環 2.4 秒、CIRCLE_SCALE 法陣 3.2 倍、PILLAR_DELAY 法陣亮起後 0.25 秒光柱沖天。v2：循環 1.8 秒、詠唱 0.4 秒、射線 0.40 秒、治癒 0.45 秒。"
+ ],
+ "params": [
+  {
+   "meaning": "一次完整循環多久（沿用 01 v9）",
+   "name": "LOOP",
+   "unit": "秒",
+   "value": 1.8
+  },
+  {
+   "meaning": "詠唱時間（法陣出現→聚能→光柱→發射）",
+   "name": "CAST",
+   "unit": "秒",
+   "value": 0.4
+  },
+  {
+   "meaning": "聖光射線時刻（手→盟友）",
+   "name": "RAY",
+   "unit": "秒",
+   "value": 0.4
+  },
+  {
+   "meaning": "治癒命中時刻",
+   "name": "HEAL",
+   "unit": "秒",
+   "value": 0.45
+  },
+  {
+   "meaning": "盟友挺直完成時刻（收尾開始）",
+   "name": "HEAL_END",
+   "unit": "秒",
+   "value": 1.1
+  },
+  {
+   "meaning": "聖光射線 glow 寬（由 1.2 收到 0.3）",
+   "name": "RAY_GLOW_WIDTH",
+   "unit": "單位",
+   "value": 1.2
+  },
+  {
+   "meaning": "聖光射線 core 寬（由 0.45 收到 0.12）",
+   "name": "RAY_CORE_WIDTH",
+   "unit": "單位",
+   "value": 0.45
+  },
+  {
+   "meaning": "治癒手繪爆發播放速度（45fps 播 0–22 格，沿用 01 v6）",
+   "name": "IMPACT_FPS",
+   "unit": "格/秒",
+   "value": 45
+  },
+  {
+   "meaning": "治癒手繪爆發 quad 大小",
+   "name": "IMPACT_SIZE",
+   "unit": "單位",
+   "value": 5.0
+  },
+  {
+   "meaning": "治癒光柱 quad 大小（寬 x 高）",
+   "name": "COLUMN_SIZE",
+   "unit": "單位",
+   "value": "3.2x5.8"
+  },
+  {
+   "meaning": "聖光環 quad 大小（寬 x 高）",
+   "name": "AURA_SIZE",
+   "unit": "單位",
+   "value": "3.0x5.4"
+  },
+  {
+   "meaning": "法陣外環直徑（沿用 01 v5）",
+   "name": "CIRCLE_OUTER",
+   "unit": "單位",
+   "value": 6.4
+  },
+  {
+   "meaning": "法陣發射後殘光透明度（留到治癒，治癒後淡出）",
+   "name": "CIRCLE_AFTERGLOW",
+   "unit": "",
+   "value": 0.3
+  },
+  {
+   "meaning": "盟友受傷前傾角度（治癒後 0.45–1.10 秒回正）",
+   "name": "ALLY_SLUMP",
+   "unit": "弧度",
+   "value": -0.3
+  },
+  {
+   "meaning": "等角相機高度（沿用 01 v7）",
+   "name": "CAM_Y",
+   "unit": "",
+   "value": 8.0
+  },
+  {
+   "meaning": "等角相機距離（固定看整條施放線，不跟射線跑）",
+   "name": "CAM_Z",
+   "unit": "",
+   "value": 13.0
+  },
+  {
+   "meaning": "等角俯角約 30 度，相機 x 固定 -0.9",
+   "name": "CAM_X",
+   "unit": "",
+   "value": -0.9
+  }
+ ],
+ "source": {
+  "asset_license": "KanaWorks_AI VFX Asset License 1.0 (LICENSE.md in source/, Japanese governs; assets NOT open source)",
+  "asset_license_terms": "Free for annual gross revenue under USD 1,000,000 (personal/commercial included, modify allowed). Credit required on every use, visible: VFX: KanaWorks_AI (@KanaWorks_AI). Do NOT redistribute/sell the assets as an asset pack, do NOT claim authorship, do NOT imply endorsement. Revenue USD 1M+ needs a separate license.",
+  "author": "KanaWorks_AI (@KanaWorks_AI) / Tokyo AI Visuals LLC",
+  "code_license": "MIT",
+  "credit": "VFX: KanaWorks_AI (@KanaWorks_AI)",
+  "download_method": "raw.githubusercontent.com file fetch (curl), NOT git clone",
+  "files": [
+   {
+    "cell_px": 256,
+    "dims": "2048x2048 RGBA",
+    "file": "textures/light_charge_01.png（本機 godot-v2/textures/，不進公開倉庫）",
+    "fps": 30,
+    "frames": 64,
+    "grid": "8x8",
+    "id": "light_charge_01",
+    "loop": false,
+    "size_bytes": 3753404,
+    "style": "classic"
+   },
+   {
+    "cell_px": "224x400",
+    "dims": "1792x2800 RGBA",
+    "file": "textures/light_column_01.png（本機 godot-v2/textures/，不進公開倉庫）",
+    "fps": 30,
+    "frames": 56,
+    "grid": "8x7",
+    "id": "light_column_01",
+    "loop": false,
+    "size_bytes": 2296828,
+    "style": "classic"
+   },
+   {
+    "cell_px": 256,
+    "dims": "2048x2048 RGBA",
+    "file": "textures/light_impact_01.png（本機 godot-v2/textures/，不進公開倉庫）",
+    "fps": 30,
+    "frames": 64,
+    "grid": "8x8",
+    "id": "light_impact_01",
+    "loop": false,
+    "size_bytes": 2870181,
+    "style": "classic"
+   },
+   {
+    "cell_px": "224x400",
+    "dims": "1792x2000 RGBA",
+    "file": "textures/light_aura_01.png（本機 godot-v2/textures/，不進公開倉庫）",
+    "fps": 30,
+    "frames": 40,
+    "grid": "8x5",
+    "id": "light_aura_01",
+    "loop": true,
+    "size_bytes": 2193111,
+    "style": "classic"
+   }
+  ],
+  "name": "KanaWorks SAKUGA VFX",
+  "repo": "https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx"
+ },
+ "version": "v2-prompt"
+}
