@@ -1,0 +1,6 @@
+v2 範例需要三張 KanaWorks 手繪 flipbook 原圖，本倉庫不收錄（KanaWorks_AI VFX Asset License 1.0：須署名，不可當素材包再發佈）。
+請自行下載後放進本目錄（godot/textures/）：
+- thunder_charge_01.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/thunder/thunder_charge_01/thunder_charge_01.png
+- thunder_impact_01.png <- 同上，assets/thunder/thunder_impact_01/thunder_impact_01.png
+- thunder_strike_01.png <- 同上，assets/thunder/thunder_strike_01/thunder_strike_01.png
+使用時請署名：VFX: KanaWorks_AI (@KanaWorks_AI)
