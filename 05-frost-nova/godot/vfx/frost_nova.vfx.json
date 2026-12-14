@@ -1,0 +1,2372 @@
+{
+ "format": "maneki-vfx/0",
+ "name": "frost_nova",
+ "comment": "PROMPT: Anime hand-drawn frost nova, Mika Mobile style, ice-blue-white-black high contrast, isometric 2.5D, two-handed mage charging crackling ice between the hands, then a frost nova detonates at the mage: a huge hand-drawn ring of ice spikes bursts out flat along the ground, all three dummies freeze at once with hand-drawn ice bursts, ice spikes and frost mist linger over the frozen ground. 05 v2 prompt-driven, maneki-vfx.",
+ "space": "3d",
+ "duration": 1.8,
+ "palette": {
+  "core": "#ffffff",
+  "primary": "#9fe8ff",
+  "secondary": "#2f9be0",
+  "accent": "#e6f7ff",
+  "dark": "#06121c"
+ },
+ "glow": {
+  "intensity": 0.9,
+  "bloom": 0.04,
+  "threshold": 1.0
+ },
+ "preview": {
+  "extent": 8.0,
+  "ground": 0,
+  "center": [
+   0,
+   1.15,
+   0
+  ]
+ },
+ "points": {
+  "hand": [
+   -0.2,
+   1.4,
+   1.0
+  ],
+  "nova": [
+   -1.2,
+   0.6,
+   0.6
+  ],
+  "t1": [
+   -5.8,
+   1.15,
+   -1.2
+  ],
+  "t2": [
+   2.8,
+   1.15,
+   1.0
+  ],
+  "t3": [
+   4.6,
+   1.15,
+   -0.9
+  ]
+ },
+ "style": "anime",
+ "events": [
+  {
+   "type": "cue",
+   "at": 0.33,
+   "name": "freeze_all"
+  }
+ ],
+ "layers": [
+  {
+   "id": "hand_light",
+   "type": "light",
+   "role": "light",
+   "start": 0,
+   "life": 0.55,
+   "follow": "hand",
+   "color": "$primary",
+   "range": 5.0,
+   "flicker": 0.4,
+   "flicker_rate": 16,
+   "comment": "Hand light rising with the ice charge.",
+   "energy": {
+    "curve": [
+     [
+      0,
+      0.2
+     ],
+     [
+      0.18,
+      0.9
+     ],
+     [
+      0.2,
+      1.8
+     ],
+     [
+      0.45,
+      0.7
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "charge",
+   "type": "sprite",
+   "role": "core",
+   "start": 0,
+   "life": 0.3,
+   "follow": "hand",
+   "comment": "Anticipation: a ball of crackling voronoi frost grows between the hands.",
+   "size": {
+    "curve": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.2,
+      3.0
+     ],
+     [
+      0.3,
+      2.2
+     ],
+     [
+      1,
+      0.6
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.4
+     ],
+     [
+      0.2,
+      1
+     ],
+     [
+      0.8,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "cells",
+      "op": "voronoi",
+      "scale": [
+       4,
+       4
+      ],
+      "speed": [
+       2,
+       -1.5
+      ],
+      "seed": 9
+     },
+     {
+      "id": "lines",
+      "op": "remap",
+      "in": "cells",
+      "from": [
+       0.4,
+       0.6
+      ],
+      "power": 2
+     },
+     {
+      "id": "ball",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 1,
+      "thickness": 0.3
+     },
+     {
+      "id": "zap",
+      "op": "math",
+      "fn": "multiply",
+      "a": "lines",
+      "b": "ball"
+     },
+     {
+      "id": "core",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 0.35,
+      "thickness": 1.0
+     },
+     {
+      "id": "body",
+      "op": "math",
+      "fn": "max",
+      "a": "zap",
+      "b": "core"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "body",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "body",
+    "emission": {
+     "curve": [
+      [
+       0,
+       2
+      ],
+      [
+       0.2,
+       4
+      ],
+      [
+       1,
+       1.5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "charge_drawn",
+   "type": "sprite",
+   "role": "core",
+   "start": 0,
+   "life": 0.3,
+   "follow": "hand",
+   "size": [
+    4.2,
+    4.2
+   ],
+   "comment": "Hand-drawn charge: KanaWorks ice_charge_01 (8x8, 30fps, frames 6-14, like 01 v6 / 02 v2).",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.6
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_charge",
+      "fps": 30,
+      "start": 6,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.8
+   }
+  },
+  {
+   "id": "gather_ring",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0,
+   "life": 0.3,
+   "follow": "hand",
+   "comment": "A thin frost ring closes on the hand before the nova.",
+   "size": {
+    "curve": [
+     [
+      0,
+      2.4
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "ease": "in"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.15
+     ],
+     [
+      0.6,
+      0.6
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "ring",
+      "op": "shape",
+      "shape": "ring",
+      "radius": 0.85,
+      "thickness": 0.07,
+      "softness": 0.04
+     },
+     {
+      "id": "p",
+      "op": "polar"
+     },
+     {
+      "id": "crackle",
+      "op": "noise",
+      "uv": "p",
+      "scale": [
+       12,
+       1
+      ],
+      "speed": [
+       3,
+       0
+      ],
+      "octaves": 2,
+      "seed": 4
+     },
+     {
+      "id": "broken",
+      "op": "remap",
+      "in": "crackle",
+      "from": [
+       0.35,
+       0.65
+      ],
+      "to": [
+       0.15,
+       1
+      ]
+     },
+     {
+      "id": "a",
+      "op": "math",
+      "fn": "multiply",
+      "a": "ring",
+      "b": "broken"
+     }
+    ],
+    "color": "$primary",
+    "alpha": "a",
+    "emission": 3
+   }
+  },
+  {
+   "id": "nova_flash",
+   "type": "screen_flash",
+   "role": "flash",
+   "start": 0.3,
+   "life": 0.03,
+   "mode": "flash",
+   "color": "$accent",
+   "amount": 0.25
+  },
+  {
+   "id": "nova_light",
+   "type": "light",
+   "role": "light",
+   "start": 0.3,
+   "life": 0.6,
+   "follow": "nova",
+   "color": "$primary",
+   "range": 6.0,
+   "flicker": 0.4,
+   "flicker_rate": 16,
+   "energy": {
+    "curve": [
+     [
+      0,
+      2.0
+     ],
+     [
+      0.25,
+      1.0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "out"
+   }
+  },
+  {
+   "id": "nova_main",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.3,
+   "life": 1.0,
+   "position": [
+    -1.2,
+    1.6,
+    0.6
+   ],
+   "size": [
+    9.0,
+    9.0
+   ],
+   "comment": "Hand-drawn nova: KanaWorks ice_impact_02, frost nova / ring of ice spikes (8x8, 30fps, frames 0-30).",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.7,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_nova",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 2.0
+   }
+  },
+  {
+   "id": "nova_ring",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.3,
+   "life": 0.7,
+   "position": [
+    -1.2,
+    0.06,
+    0.6
+   ],
+   "rotation": [
+    -90,
+    0,
+    0
+   ],
+   "comment": "Old 05 nova.png ground ring (4x4, black-bg converted to alpha) sweeping out flat on the ground, 1.5 to 13.",
+   "size": {
+    "curve": [
+     [
+      0,
+      1.5
+     ],
+     [
+      1,
+      13.0
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.6,
+      0.7
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "nova_sheet",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       4,
+       4
+      ],
+      "frames": 16
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 2.0
+   }
+  },
+  {
+   "id": "nova_halo",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.3,
+   "life": 0.5,
+   "follow": "nova",
+   "size": {
+    "curve": [
+     [
+      0,
+      3.0
+     ],
+     [
+      1,
+      8.0
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.5,
+      0.6
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 1,
+      "thickness": 0.8
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "g",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.7,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "g",
+    "emission": 1.6
+   }
+  },
+  {
+   "id": "nova_sparks",
+   "type": "burst",
+   "role": "sparks",
+   "start": 0.3,
+   "count": 60,
+   "seed": 55,
+   "follow": "nova",
+   "emit_shape": "sphere",
+   "emit_size": [
+    0.3,
+    0,
+    0
+   ],
+   "speed": [
+    4,
+    11
+   ],
+   "drag": 4,
+   "gravity": -6,
+   "lifetime": [
+    0.2,
+    0.5
+   ],
+   "size": [
+    0.1,
+    0.22
+   ],
+   "stretch": 0.14,
+   "shape": "spark",
+   "color": [
+    [
+     0,
+     "$core"
+    ],
+    [
+     0.35,
+     "$accent"
+    ],
+    [
+     0.7,
+     "$primary"
+    ],
+    [
+     1,
+     "$secondary"
+    ]
+   ],
+   "emission": 4
+  },
+  {
+   "id": "t1_light",
+   "type": "light",
+   "role": "light",
+   "start": 0.33,
+   "life": 0.4,
+   "follow": "t1",
+   "color": "$primary",
+   "range": 4.0,
+   "flicker": 0.5,
+   "flicker_rate": 18,
+   "seed": 6,
+   "energy": {
+    "curve": [
+     [
+      0,
+      1.6
+     ],
+     [
+      0.25,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "out"
+   }
+  },
+  {
+   "id": "t1_halo",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.33,
+   "life": 0.3,
+   "follow": "t1",
+   "size": 2.6,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.25,
+      0.75
+     ],
+     [
+      0.8,
+      0.45
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 1,
+      "thickness": 0.8
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "g",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.7,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "g",
+    "emission": 1.6
+   }
+  },
+  {
+   "id": "t1_flare",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.33,
+   "life": 0.16,
+   "follow": "t1",
+   "size": {
+    "curve": [
+     [
+      0,
+      2.2
+     ],
+     [
+      1,
+      0.9
+     ]
+    ],
+    "ease": "out"
+   },
+   "rotation": [
+    0,
+    0,
+    12
+   ],
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.5,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "star",
+      "op": "shape",
+      "shape": "star",
+      "points": 4,
+      "radius": 1,
+      "thickness": 0.09,
+      "softness": 0.03
+     },
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 0.3,
+      "thickness": 0.9
+     },
+     {
+      "id": "body",
+      "op": "math",
+      "fn": "max",
+      "a": "star",
+      "b": "g"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "body",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "body",
+    "emission": {
+     "curve": [
+      [
+       0,
+       3.5
+      ],
+      [
+       1,
+       1.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "t1_impact",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.33,
+   "life": 0.5,
+   "follow": "t1",
+   "size": [
+    4.5,
+    4.5
+   ],
+   "comment": "Hand-drawn freeze hit: KanaWorks ice_impact_01 (8x8, 45fps, frames 0-22) on t1.",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.7,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_impact",
+      "fps": 45,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.8
+   }
+  },
+  {
+   "id": "t1_ring",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.33,
+   "life": 0.5,
+   "follow": "t1",
+   "size": {
+    "curve": [
+     [
+      0,
+      1.5
+     ],
+     [
+      1,
+      4.0
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.6,
+      0.6
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "ring",
+      "op": "shape",
+      "shape": "ring",
+      "radius": 0.85,
+      "thickness": 0.07,
+      "softness": 0.04
+     },
+     {
+      "id": "p",
+      "op": "polar"
+     },
+     {
+      "id": "crackle",
+      "op": "noise",
+      "uv": "p",
+      "scale": [
+       12,
+       1
+      ],
+      "speed": [
+       3,
+       0
+      ],
+      "octaves": 2,
+      "seed": 4
+     },
+     {
+      "id": "broken",
+      "op": "remap",
+      "in": "crackle",
+      "from": [
+       0.35,
+       0.65
+      ],
+      "to": [
+       0.15,
+       1
+      ]
+     },
+     {
+      "id": "a",
+      "op": "math",
+      "fn": "multiply",
+      "a": "ring",
+      "b": "broken"
+     }
+    ],
+    "color": "$primary",
+    "alpha": "a",
+    "emission": 3
+   }
+  },
+  {
+   "id": "t1_shards",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.33,
+   "life": 0.6,
+   "follow": "t1",
+   "size": [
+    3.2,
+    3.2
+   ],
+   "comment": "Old 05 shards.png ice spikes (4x4) bursting up at t1.",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.6,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "shards_sheet",
+      "fps": 16,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       4,
+       4
+      ],
+      "frames": 16
+     }
+    ],
+    "color": "$accent",
+    "alpha": "fb",
+    "emission": 2.5
+   }
+  },
+  {
+   "id": "t1_sparks",
+   "type": "burst",
+   "role": "sparks",
+   "start": 0.33,
+   "count": 26,
+   "seed": 71,
+   "follow": "t1",
+   "emit_shape": "sphere",
+   "emit_size": [
+    0.3,
+    0,
+    0
+   ],
+   "speed": [
+    5,
+    12
+   ],
+   "drag": 5,
+   "gravity": -7,
+   "lifetime": [
+    0.18,
+    0.4
+   ],
+   "size": [
+    0.1,
+    0.2
+   ],
+   "stretch": 0.14,
+   "shape": "spark",
+   "color": [
+    [
+     0,
+     "$core"
+    ],
+    [
+     0.35,
+     "$accent"
+    ],
+    [
+     0.7,
+     "$primary"
+    ],
+    [
+     1,
+     "$secondary"
+    ]
+   ],
+   "emission": 4
+  },
+  {
+   "id": "t2_light",
+   "type": "light",
+   "role": "light",
+   "start": 0.33,
+   "life": 0.4,
+   "follow": "t2",
+   "color": "$primary",
+   "range": 4.0,
+   "flicker": 0.5,
+   "flicker_rate": 18,
+   "seed": 7,
+   "energy": {
+    "curve": [
+     [
+      0,
+      1.6
+     ],
+     [
+      0.25,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "out"
+   }
+  },
+  {
+   "id": "t2_halo",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.33,
+   "life": 0.3,
+   "follow": "t2",
+   "size": 2.6,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.25,
+      0.75
+     ],
+     [
+      0.8,
+      0.45
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 1,
+      "thickness": 0.8
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "g",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.7,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "g",
+    "emission": 1.6
+   }
+  },
+  {
+   "id": "t2_flare",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.33,
+   "life": 0.16,
+   "follow": "t2",
+   "size": {
+    "curve": [
+     [
+      0,
+      2.2
+     ],
+     [
+      1,
+      0.9
+     ]
+    ],
+    "ease": "out"
+   },
+   "rotation": [
+    0,
+    0,
+    12
+   ],
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.5,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "star",
+      "op": "shape",
+      "shape": "star",
+      "points": 4,
+      "radius": 1,
+      "thickness": 0.09,
+      "softness": 0.03
+     },
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 0.3,
+      "thickness": 0.9
+     },
+     {
+      "id": "body",
+      "op": "math",
+      "fn": "max",
+      "a": "star",
+      "b": "g"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "body",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "body",
+    "emission": {
+     "curve": [
+      [
+       0,
+       3.5
+      ],
+      [
+       1,
+       1.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "t2_impact",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.33,
+   "life": 0.5,
+   "follow": "t2",
+   "size": [
+    4.5,
+    4.5
+   ],
+   "comment": "Hand-drawn freeze hit: KanaWorks ice_impact_01 (8x8, 45fps, frames 0-22) on t2.",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.7,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_impact",
+      "fps": 45,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.8
+   }
+  },
+  {
+   "id": "t2_ring",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.33,
+   "life": 0.5,
+   "follow": "t2",
+   "size": {
+    "curve": [
+     [
+      0,
+      1.5
+     ],
+     [
+      1,
+      4.0
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.6,
+      0.6
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "ring",
+      "op": "shape",
+      "shape": "ring",
+      "radius": 0.85,
+      "thickness": 0.07,
+      "softness": 0.04
+     },
+     {
+      "id": "p",
+      "op": "polar"
+     },
+     {
+      "id": "crackle",
+      "op": "noise",
+      "uv": "p",
+      "scale": [
+       12,
+       1
+      ],
+      "speed": [
+       3,
+       0
+      ],
+      "octaves": 2,
+      "seed": 4
+     },
+     {
+      "id": "broken",
+      "op": "remap",
+      "in": "crackle",
+      "from": [
+       0.35,
+       0.65
+      ],
+      "to": [
+       0.15,
+       1
+      ]
+     },
+     {
+      "id": "a",
+      "op": "math",
+      "fn": "multiply",
+      "a": "ring",
+      "b": "broken"
+     }
+    ],
+    "color": "$primary",
+    "alpha": "a",
+    "emission": 3
+   }
+  },
+  {
+   "id": "t2_shards",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.33,
+   "life": 0.6,
+   "follow": "t2",
+   "size": [
+    3.2,
+    3.2
+   ],
+   "comment": "Old 05 shards.png ice spikes (4x4) bursting up at t2.",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.6,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "shards_sheet",
+      "fps": 16,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       4,
+       4
+      ],
+      "frames": 16
+     }
+    ],
+    "color": "$accent",
+    "alpha": "fb",
+    "emission": 2.5
+   }
+  },
+  {
+   "id": "t2_sparks",
+   "type": "burst",
+   "role": "sparks",
+   "start": 0.33,
+   "count": 26,
+   "seed": 72,
+   "follow": "t2",
+   "emit_shape": "sphere",
+   "emit_size": [
+    0.3,
+    0,
+    0
+   ],
+   "speed": [
+    5,
+    12
+   ],
+   "drag": 5,
+   "gravity": -7,
+   "lifetime": [
+    0.18,
+    0.4
+   ],
+   "size": [
+    0.1,
+    0.2
+   ],
+   "stretch": 0.14,
+   "shape": "spark",
+   "color": [
+    [
+     0,
+     "$core"
+    ],
+    [
+     0.35,
+     "$accent"
+    ],
+    [
+     0.7,
+     "$primary"
+    ],
+    [
+     1,
+     "$secondary"
+    ]
+   ],
+   "emission": 4
+  },
+  {
+   "id": "t3_light",
+   "type": "light",
+   "role": "light",
+   "start": 0.33,
+   "life": 0.4,
+   "follow": "t3",
+   "color": "$primary",
+   "range": 4.0,
+   "flicker": 0.5,
+   "flicker_rate": 18,
+   "seed": 8,
+   "energy": {
+    "curve": [
+     [
+      0,
+      1.6
+     ],
+     [
+      0.25,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "out"
+   }
+  },
+  {
+   "id": "t3_halo",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.33,
+   "life": 0.3,
+   "follow": "t3",
+   "size": 2.6,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.25,
+      0.75
+     ],
+     [
+      0.8,
+      0.45
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 1,
+      "thickness": 0.8
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "g",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.7,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "g",
+    "emission": 1.6
+   }
+  },
+  {
+   "id": "t3_flare",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.33,
+   "life": 0.16,
+   "follow": "t3",
+   "size": {
+    "curve": [
+     [
+      0,
+      2.2
+     ],
+     [
+      1,
+      0.9
+     ]
+    ],
+    "ease": "out"
+   },
+   "rotation": [
+    0,
+    0,
+    12
+   ],
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.5,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "star",
+      "op": "shape",
+      "shape": "star",
+      "points": 4,
+      "radius": 1,
+      "thickness": 0.09,
+      "softness": 0.03
+     },
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 0.3,
+      "thickness": 0.9
+     },
+     {
+      "id": "body",
+      "op": "math",
+      "fn": "max",
+      "a": "star",
+      "b": "g"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "body",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "body",
+    "emission": {
+     "curve": [
+      [
+       0,
+       3.5
+      ],
+      [
+       1,
+       1.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "t3_impact",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.33,
+   "life": 0.5,
+   "follow": "t3",
+   "size": [
+    4.5,
+    4.5
+   ],
+   "comment": "Hand-drawn freeze hit: KanaWorks ice_impact_01 (8x8, 45fps, frames 0-22) on t3.",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.7,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_impact",
+      "fps": 45,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.8
+   }
+  },
+  {
+   "id": "t3_ring",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.33,
+   "life": 0.5,
+   "follow": "t3",
+   "size": {
+    "curve": [
+     [
+      0,
+      1.5
+     ],
+     [
+      1,
+      4.0
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.6,
+      0.6
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "ring",
+      "op": "shape",
+      "shape": "ring",
+      "radius": 0.85,
+      "thickness": 0.07,
+      "softness": 0.04
+     },
+     {
+      "id": "p",
+      "op": "polar"
+     },
+     {
+      "id": "crackle",
+      "op": "noise",
+      "uv": "p",
+      "scale": [
+       12,
+       1
+      ],
+      "speed": [
+       3,
+       0
+      ],
+      "octaves": 2,
+      "seed": 4
+     },
+     {
+      "id": "broken",
+      "op": "remap",
+      "in": "crackle",
+      "from": [
+       0.35,
+       0.65
+      ],
+      "to": [
+       0.15,
+       1
+      ]
+     },
+     {
+      "id": "a",
+      "op": "math",
+      "fn": "multiply",
+      "a": "ring",
+      "b": "broken"
+     }
+    ],
+    "color": "$primary",
+    "alpha": "a",
+    "emission": 3
+   }
+  },
+  {
+   "id": "t3_shards",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.33,
+   "life": 0.6,
+   "follow": "t3",
+   "size": [
+    3.2,
+    3.2
+   ],
+   "comment": "Old 05 shards.png ice spikes (4x4) bursting up at t3.",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.6,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "shards_sheet",
+      "fps": 16,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       4,
+       4
+      ],
+      "frames": 16
+     }
+    ],
+    "color": "$accent",
+    "alpha": "fb",
+    "emission": 2.5
+   }
+  },
+  {
+   "id": "t3_sparks",
+   "type": "burst",
+   "role": "sparks",
+   "start": 0.33,
+   "count": 26,
+   "seed": 73,
+   "follow": "t3",
+   "emit_shape": "sphere",
+   "emit_size": [
+    0.3,
+    0,
+    0
+   ],
+   "speed": [
+    5,
+    12
+   ],
+   "drag": 5,
+   "gravity": -7,
+   "lifetime": [
+    0.18,
+    0.4
+   ],
+   "size": [
+    0.1,
+    0.2
+   ],
+   "stretch": 0.14,
+   "shape": "spark",
+   "color": [
+    [
+     0,
+     "$core"
+    ],
+    [
+     0.35,
+     "$accent"
+    ],
+    [
+     0.7,
+     "$primary"
+    ],
+    [
+     1,
+     "$secondary"
+    ]
+   ],
+   "emission": 4
+  },
+  {
+   "id": "frost_mist",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.35,
+   "life": 1.45,
+   "position": [
+    -0.5,
+    0.1,
+    0.0
+   ],
+   "rotation": [
+    -90,
+    0,
+    0
+   ],
+   "size": [
+    15.0,
+    15.0
+   ],
+   "comment": "Old 05 frost.png snow fog (4x4) drifting flat over the frozen ground.",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0.2,
+      0.45
+     ],
+     [
+      0.8,
+      0.35
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "frost_sheet",
+      "fps": 10,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       4,
+       4
+      ],
+      "frames": 16
+     }
+    ],
+    "color": "$primary",
+    "alpha": "fb",
+    "emission": 1.2
+   }
+  },
+  {
+   "id": "frost_aura",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.35,
+   "life": 1.45,
+   "position": [
+    -1.2,
+    2.0,
+    0.6
+   ],
+   "size": [
+    2.6,
+    4.6
+   ],
+   "comment": "Hand-drawn lingering frost: KanaWorks ice_aura_01 (8x5, 30fps, loop) around the caster.",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0.15,
+      0.8
+     ],
+     [
+      0.85,
+      0.6
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_aura",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       5
+      ],
+      "frames": 40
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.5
+   }
+  }
+ ],
+ "assets": {
+  "sakuga_charge": {
+   "path": "res://textures/ice_charge_01.png",
+   "tiles": "none"
+  },
+  "sakuga_impact": {
+   "path": "res://textures/ice_impact_01.png",
+   "tiles": "none"
+  },
+  "sakuga_nova": {
+   "path": "res://textures/ice_impact_02.png",
+   "tiles": "none"
+  },
+  "sakuga_aura": {
+   "path": "res://textures/ice_aura_01.png",
+   "tiles": "none"
+  },
+  "nova_sheet": {
+   "path": "res://textures/nova_sheet.png",
+   "tiles": "none"
+  },
+  "shards_sheet": {
+   "path": "res://textures/shards_sheet.png",
+   "tiles": "none"
+  },
+  "frost_sheet": {
+   "path": "res://textures/frost_sheet.png",
+   "tiles": "none"
+  }
+ }
+}
