@@ -1,0 +1,6 @@
+v2 範例需要三張 KanaWorks 手繪 flipbook 原圖，本倉庫不收錄（KanaWorks_AI VFX Asset License 1.0：須署名，不可當素材包再發佈）。
+請自行下載後放進本目錄（godot/textures/）：
+- dark_charge_01.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/dark/dark_charge_01/dark_charge_01.png
+- dark_impact_02.png <- 同上，assets/dark/dark_impact_02/dark_impact_02.png
+- dark_impact_03.png <- 同上，assets/dark/dark_impact_03/dark_impact_03.png
+使用時請署名：VFX: KanaWorks_AI (@KanaWorks_AI)
