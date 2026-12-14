@@ -1,0 +1,7 @@
+v2 範例需要四張 KanaWorks 手繪 flipbook 原圖，本倉庫不收錄（KanaWorks_AI VFX Asset License 1.0：須署名，不可當素材包再發佈）。
+請自行下載後放進本目錄（godot/textures/）：
+- ice_charge_01.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/ice/ice_charge_01/ice_charge_01.png
+- ice_impact_01.png <- 同上，assets/ice/ice_impact_01/ice_impact_01.png
+- ice_impact_02.png <- 同上，assets/ice/ice_impact_02/ice_impact_02.png
+- ice_aura_01.png <- 同上，assets/ice/ice_aura_01/ice_aura_01.png
+使用時請署名：VFX: KanaWorks_AI (@KanaWorks_AI)
