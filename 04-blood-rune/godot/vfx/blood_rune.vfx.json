@@ -1,0 +1,1389 @@
+{
+ "format": "maneki-vfx/0",
+ "name": "blood_rune",
+ "comment": "PROMPT: Anime hand-drawn blood rune, Mika Mobile style, crimson-black high contrast, isometric 2.5D, two-handed mage chanting over a blood-red summoning circle on the ground, runes light up one by one around the ring, then the whole circle erupts in a huge hand-drawn crimson burst with an expanding ring, blood sparks and a rising blood pillar, leaving a glowing blood mark on the ground. 04 v2 prompt-driven, maneki-vfx.",
+ "space": "3d",
+ "duration": 1.8,
+ "palette": {
+  "core": "#ffffff",
+  "primary": "#ff6a55",
+  "secondary": "#c8102e",
+  "accent": "#ffd6c2",
+  "dark": "#160404"
+ },
+ "glow": {
+  "intensity": 0.9,
+  "bloom": 0.04,
+  "threshold": 1.0
+ },
+ "preview": {
+  "extent": 8.0,
+  "ground": 0,
+  "center": [
+   0,
+   1.15,
+   0
+  ]
+ },
+ "points": {
+  "hand": [
+   -4.8,
+   1.4,
+   1.0
+  ],
+  "burst": [
+   -2.4,
+   1.2,
+   0
+  ]
+ },
+ "style": "anime",
+ "events": [
+  {
+   "type": "cue",
+   "at": 0.6,
+   "name": "burst"
+  }
+ ],
+ "assets": {
+  "sakuga_charge": {
+   "path": "res://textures/dark_charge_01.png",
+   "tiles": "none"
+  },
+  "sakuga_impact": {
+   "path": "res://textures/dark_impact_02.png",
+   "tiles": "none"
+  },
+  "sakuga_ground": {
+   "path": "res://textures/dark_impact_03.png",
+   "tiles": "none"
+  },
+  "energy_sheet": {
+   "path": "res://textures/energy.png",
+   "tiles": "none"
+  },
+  "ring_sheet": {
+   "path": "res://textures/burst.png",
+   "tiles": "none"
+  }
+ },
+ "layers": [
+  {
+   "id": "hand_light",
+   "type": "light",
+   "role": "light",
+   "start": 0,
+   "life": 0.6,
+   "follow": "hand",
+   "color": "$primary",
+   "range": 5.0,
+   "flicker": 0.4,
+   "flicker_rate": 16,
+   "comment": "The hand's light: rising with the chant, peaking at the burst.",
+   "energy": {
+    "curve": [
+     [
+      0,
+      0.2
+     ],
+     [
+      0.3,
+      0.9
+     ],
+     [
+      0.85,
+      1.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "charge",
+   "type": "sprite",
+   "role": "core",
+   "start": 0,
+   "life": 0.6,
+   "follow": "hand",
+   "comment": "Anticipation: a ball of crackling blood energy grows in the hands.",
+   "size": {
+    "curve": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.5,
+      3.2
+     ],
+     [
+      1,
+      2.4
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.4
+     ],
+     [
+      0.5,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "cells",
+      "op": "voronoi",
+      "scale": [
+       4,
+       4
+      ],
+      "speed": [
+       2,
+       -1.5
+      ],
+      "seed": 9
+     },
+     {
+      "id": "lines",
+      "op": "remap",
+      "in": "cells",
+      "from": [
+       0.4,
+       0.6
+      ],
+      "power": 2
+     },
+     {
+      "id": "ball",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 1,
+      "thickness": 0.3
+     },
+     {
+      "id": "zap",
+      "op": "math",
+      "fn": "multiply",
+      "a": "lines",
+      "b": "ball"
+     },
+     {
+      "id": "core",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 0.35,
+      "thickness": 1.0
+     },
+     {
+      "id": "body",
+      "op": "math",
+      "fn": "max",
+      "a": "zap",
+      "b": "core"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "body",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "body",
+    "emission": {
+     "curve": [
+      [
+       0,
+       2
+      ],
+      [
+       0.5,
+       4
+      ],
+      [
+       1,
+       1.5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "charge_drawn",
+   "type": "sprite",
+   "role": "core",
+   "start": 0,
+   "life": 0.6,
+   "follow": "hand",
+   "size": [
+    4.2,
+    4.2
+   ],
+   "comment": "Hand-drawn charge: KanaWorks dark_charge_01 (8x8, 30fps, frames 6-14, like 01 v6 / 02 v2).",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.6
+     ],
+     [
+      0.5,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_charge",
+      "fps": 30,
+      "start": 6,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.8
+   }
+  },
+  {
+   "id": "gather_ring",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0,
+   "life": 0.6,
+   "follow": "hand",
+   "comment": "A thin ring closes on the hands before the burst.",
+   "size": {
+    "curve": [
+     [
+      0,
+      2.4
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "ease": "in"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.15
+     ],
+     [
+      0.6,
+      0.6
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "ring",
+      "op": "shape",
+      "shape": "ring",
+      "radius": 0.85,
+      "thickness": 0.07,
+      "softness": 0.04
+     },
+     {
+      "id": "p",
+      "op": "polar"
+     },
+     {
+      "id": "crackle",
+      "op": "noise",
+      "uv": "p",
+      "scale": [
+       12,
+       1
+      ],
+      "speed": [
+       3,
+       0
+      ],
+      "octaves": 2,
+      "seed": 4
+     },
+     {
+      "id": "broken",
+      "op": "remap",
+      "in": "crackle",
+      "from": [
+       0.35,
+       0.65
+      ],
+      "to": [
+       0.15,
+       1
+      ]
+     },
+     {
+      "id": "a",
+      "op": "math",
+      "fn": "multiply",
+      "a": "ring",
+      "b": "broken"
+     }
+    ],
+    "color": "$primary",
+    "alpha": "a",
+    "emission": 3
+   }
+  },
+  {
+   "id": "hand_arc_1",
+   "type": "beam",
+   "role": "sparks",
+   "start": 0.0,
+   "life": 0.12,
+   "shape": "jagged",
+   "from": "hand",
+   "follow": "hand",
+   "to": [
+    0.8,
+    1.2,
+    0.6
+   ],
+   "width": 0.08,
+   "jitter": 0.25,
+   "detail": 3,
+   "strike_rate": 40,
+   "seed": 81,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.4,
+      0.2
+     ],
+     [
+      0.6,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "hold"
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "line",
+      "op": "mask",
+      "axis": "v",
+      "start": 0,
+      "end": 1,
+      "feather_start": 0.1,
+      "feather_end": 0.1
+     }
+    ],
+    "color": "$primary",
+    "alpha": "line",
+    "emission": 2.6
+   },
+   "comment": "Little blood arcs leap off the chanting hands."
+  },
+  {
+   "id": "hand_arc_2",
+   "type": "beam",
+   "role": "sparks",
+   "start": 0.02,
+   "life": 0.12,
+   "shape": "jagged",
+   "from": "hand",
+   "follow": "hand",
+   "to": [
+    -0.6,
+    1.0,
+    -0.5
+   ],
+   "width": 0.08,
+   "jitter": 0.25,
+   "detail": 3,
+   "strike_rate": 40,
+   "seed": 82,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.4,
+      0.2
+     ],
+     [
+      0.6,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "hold"
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "line",
+      "op": "mask",
+      "axis": "v",
+      "start": 0,
+      "end": 1,
+      "feather_start": 0.1,
+      "feather_end": 0.1
+     }
+    ],
+    "color": "$primary",
+    "alpha": "line",
+    "emission": 2.6
+   },
+   "comment": "Little blood arcs leap off the chanting hands."
+  },
+  {
+   "id": "energy_rise",
+   "type": "sprite",
+   "role": "core",
+   "start": 0,
+   "life": 0.6,
+   "follow": "burst",
+   "comment": "Old 04 energy.png (4x4 rising blood energy) over the circle, grows into the burst.",
+   "size": {
+    "curve": [
+     [
+      0,
+      1.5
+     ],
+     [
+      1,
+      3.4
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.5
+     ],
+     [
+      0.6,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "energy_sheet",
+      "fps": 16,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       4,
+       4
+      ],
+      "frames": 16
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.8
+   }
+  },
+  {
+   "id": "burst_flash",
+   "type": "screen_flash",
+   "role": "flash",
+   "start": 0.6,
+   "life": 0.03,
+   "mode": "flash",
+   "color": "$accent",
+   "amount": 0.25
+  },
+  {
+   "id": "burst_light",
+   "type": "light",
+   "role": "light",
+   "start": 0.6,
+   "life": 0.6,
+   "follow": "burst",
+   "color": "$primary",
+   "range": 6.0,
+   "flicker": 0.5,
+   "flicker_rate": 18,
+   "seed": 5,
+   "energy": {
+    "curve": [
+     [
+      0,
+      2.2
+     ],
+     [
+      0.25,
+      0.9
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "out"
+   }
+  },
+  {
+   "id": "burst_halo",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.6,
+   "life": 0.4,
+   "follow": "burst",
+   "size": 2.6,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.25,
+      0.75
+     ],
+     [
+      0.8,
+      0.45
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 1,
+      "thickness": 0.8
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "g",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.7,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "g",
+    "emission": 1.6
+   }
+  },
+  {
+   "id": "burst_flare",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.6,
+   "life": 0.2,
+   "follow": "burst",
+   "size": {
+    "curve": [
+     [
+      0,
+      2.0
+     ],
+     [
+      1,
+      0.8
+     ]
+    ],
+    "ease": "out"
+   },
+   "rotation": [
+    0,
+    0,
+    12
+   ],
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.5,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "star",
+      "op": "shape",
+      "shape": "star",
+      "points": 4,
+      "radius": 1,
+      "thickness": 0.09,
+      "softness": 0.03
+     },
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 0.3,
+      "thickness": 0.9
+     },
+     {
+      "id": "body",
+      "op": "math",
+      "fn": "max",
+      "a": "star",
+      "b": "g"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "body",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "body",
+    "emission": {
+     "curve": [
+      [
+       0,
+       3.5
+      ],
+      [
+       1,
+       1.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "burst_impact",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.6,
+   "life": 0.5,
+   "follow": "burst",
+   "size": [
+    5.0,
+    5.0
+   ],
+   "comment": "Hand-drawn burst core: KanaWorks dark_impact_02 (8x8, 45fps, frames 0-22, like 01 v6 / 02 v2).",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.7,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_impact",
+      "fps": 45,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.8
+   }
+  },
+  {
+   "id": "burst_ground",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.6,
+   "life": 0.6,
+   "position": [
+    -2.4,
+    0.06,
+    0
+   ],
+   "rotation": [
+    -90,
+    0,
+    0
+   ],
+   "size": [
+    8.0,
+    8.0
+   ],
+   "comment": "Hand-drawn crimson ground burst: KanaWorks dark_impact_03 (8x8, 30fps, crimson style, ground orientation) laid flat on the circle.",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.6,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_ground",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.8
+   }
+  },
+  {
+   "id": "burst_ring",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.6,
+   "life": 0.5,
+   "follow": "burst",
+   "comment": "Old 04 burst.png (4x4 expanding blood ring with spikes) at the burst.",
+   "size": {
+    "curve": [
+     [
+      0,
+      1.5
+     ],
+     [
+      1,
+      7.5
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.6,
+      0.6
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "ring_sheet",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       4,
+       4
+      ],
+      "frames": 16
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.8
+   }
+  },
+  {
+   "id": "burst_sparks",
+   "type": "burst",
+   "role": "sparks",
+   "start": 0.6,
+   "count": 40,
+   "seed": 71,
+   "follow": "burst",
+   "emit_shape": "sphere",
+   "emit_size": [
+    0.3,
+    0,
+    0
+   ],
+   "speed": [
+    5,
+    14
+   ],
+   "drag": 5,
+   "gravity": -7,
+   "lifetime": [
+    0.18,
+    0.45
+   ],
+   "size": [
+    0.1,
+    0.22
+   ],
+   "stretch": 0.14,
+   "shape": "spark",
+   "color": [
+    [
+     0,
+     "$core"
+    ],
+    [
+     0.35,
+     "$accent"
+    ],
+    [
+     0.7,
+     "$primary"
+    ],
+    [
+     1,
+     "$secondary"
+    ]
+   ],
+   "emission": 4
+  },
+  {
+   "id": "burst_zap_1",
+   "type": "beam",
+   "role": "sparks",
+   "start": 0.6,
+   "life": 0.3,
+   "shape": "jagged",
+   "from": "burst",
+   "follow": "burst",
+   "to": {
+    "curve": [
+     [
+      0,
+      [
+       1.2,
+       0.6,
+       0.4
+      ]
+     ],
+     [
+      0.25,
+      [
+       -0.8,
+       1.2,
+       -0.4
+      ]
+     ],
+     [
+      0.5,
+      [
+       1.0,
+       -1.0,
+       0.8
+      ]
+     ],
+     [
+      0.75,
+      [
+       -1.2,
+       -0.4,
+       0.6
+      ]
+     ]
+    ],
+    "ease": "hold"
+   },
+   "width": 0.09,
+   "jitter": 0.3,
+   "detail": 3,
+   "strike_rate": 30,
+   "seed": 91,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.2,
+      0.3
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      0.5,
+      0.2
+     ],
+     [
+      0.6,
+      0.8
+     ],
+     [
+      0.8,
+      0.15
+     ],
+     [
+      0.9,
+      0.5
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "hold"
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "line",
+      "op": "mask",
+      "axis": "v",
+      "start": 0,
+      "end": 1,
+      "feather_start": 0.1,
+      "feather_end": 0.1
+     }
+    ],
+    "color": "$primary",
+    "alpha": "line",
+    "emission": 2.6
+   }
+  },
+  {
+   "id": "burst_zap_2",
+   "type": "beam",
+   "role": "sparks",
+   "start": 0.62,
+   "life": 0.28,
+   "shape": "jagged",
+   "from": "burst",
+   "follow": "burst",
+   "to": {
+    "curve": [
+     [
+      0,
+      [
+       1.2,
+       0.6,
+       0.4
+      ]
+     ],
+     [
+      0.25,
+      [
+       -0.8,
+       1.2,
+       -0.4
+      ]
+     ],
+     [
+      0.5,
+      [
+       1.0,
+       -1.0,
+       0.8
+      ]
+     ],
+     [
+      0.75,
+      [
+       -1.2,
+       -0.4,
+       0.6
+      ]
+     ]
+    ],
+    "ease": "hold"
+   },
+   "width": 0.09,
+   "jitter": 0.3,
+   "detail": 3,
+   "strike_rate": 30,
+   "seed": 96,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.2,
+      0.3
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      0.5,
+      0.2
+     ],
+     [
+      0.6,
+      0.8
+     ],
+     [
+      0.8,
+      0.15
+     ],
+     [
+      0.9,
+      0.5
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "hold"
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "line",
+      "op": "mask",
+      "axis": "v",
+      "start": 0,
+      "end": 1,
+      "feather_start": 0.1,
+      "feather_end": 0.1
+     }
+    ],
+    "color": "$primary",
+    "alpha": "line",
+    "emission": 2.6
+   }
+  },
+  {
+   "id": "embers",
+   "type": "burst",
+   "role": "sparks",
+   "start": 0.9,
+   "count": 26,
+   "seed": 73,
+   "follow": "burst",
+   "emit_shape": "sphere",
+   "emit_size": [
+    0.5,
+    0,
+    0
+   ],
+   "speed": [
+    1,
+    4
+   ],
+   "drag": 2,
+   "gravity": -1,
+   "lifetime": [
+    0.5,
+    1.1
+   ],
+   "size": [
+    0.08,
+    0.15
+   ],
+   "stretch": 0.1,
+   "shape": "spark",
+   "color": [
+    [
+     0,
+     "$accent"
+    ],
+    [
+     0.5,
+     "$primary"
+    ],
+    [
+     1,
+     "$secondary"
+    ]
+   ],
+   "emission": 2.5
+  }
+ ]
+}
