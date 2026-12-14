@@ -1,0 +1,3002 @@
+{
+ "format": "maneki-vfx/0",
+ "name": "meteor_rain",
+ "comment": "PROMPT: Anime hand-drawn meteor rain, Mika Mobile style, orange-yellow-black high contrast, isometric 2.5D, two-handed mage charging a fireball on a glowing rune circle, then three burning rock meteors rain diagonally from the sky (0.45s fall each), each smashing a dummy with a hand-drawn starburst explosion, expanding ring, sparks and a scorch mark, the last meteor a giant one erupting a golden crystal column from the ground 03 v2 prompt-driven, maneki-vfx.",
+ "space": "3d",
+ "duration": 1.8,
+ "palette": {
+  "core": "#ffffff",
+  "primary": "#ffb347",
+  "secondary": "#ff5a00",
+  "accent": "#fff3c4",
+  "dark": "#1a0a00"
+ },
+ "glow": {
+  "intensity": 0.9,
+  "bloom": 0.04,
+  "threshold": 1.0
+ },
+ "preview": {
+  "extent": 8.0,
+  "ground": 0,
+  "center": [
+   0,
+   1.15,
+   0
+  ]
+ },
+ "points": {
+  "hand": [
+   -6.9,
+   1.4,
+   1.0
+  ],
+  "sky1": [
+   -2.7,
+   7.0,
+   -1.2
+  ],
+  "g1": [
+   0.5,
+   0.0,
+   -1.2
+  ],
+  "t1": [
+   0.5,
+   1.15,
+   -1.2
+  ],
+  "sky2": [
+   0.4,
+   7.0,
+   0.9
+  ],
+  "g2": [
+   3.6,
+   0.0,
+   0.9
+  ],
+  "t2": [
+   3.6,
+   1.15,
+   0.9
+  ],
+  "sky3": [
+   3.45,
+   7.0,
+   -0.4
+  ],
+  "g3": [
+   6.65,
+   0.0,
+   -0.4
+  ],
+  "t3": [
+   6.65,
+   1.15,
+   -0.4
+  ]
+ },
+ "style": "anime",
+ "events": [
+  {
+   "type": "cue",
+   "at": 0.75,
+   "name": "hit_1"
+  },
+  {
+   "type": "cue",
+   "at": 1.0,
+   "name": "hit_2"
+  },
+  {
+   "type": "cue",
+   "at": 1.25,
+   "name": "hit_3"
+  }
+ ],
+ "layers": [
+  {
+   "id": "hand_light",
+   "type": "light",
+   "role": "light",
+   "start": 0,
+   "life": 0.55,
+   "follow": "hand",
+   "color": "$primary",
+   "range": 5.0,
+   "flicker": 0.4,
+   "flicker_rate": 16,
+   "comment": "The hand's light: rising with the charge, peaking as the first hop leaves.",
+   "energy": {
+    "curve": [
+     [
+      0,
+      0.2
+     ],
+     [
+      0.18,
+      0.9
+     ],
+     [
+      0.2,
+      1.8
+     ],
+     [
+      0.45,
+      0.7
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "charge",
+   "type": "sprite",
+   "role": "core",
+   "start": 0,
+   "life": 0.3,
+   "follow": "hand",
+   "comment": "Anticipation: a ball of crackling voronoi lines grows in the hand.",
+   "size": {
+    "curve": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.2,
+      3.0
+     ],
+     [
+      0.3,
+      2.2
+     ],
+     [
+      1,
+      0.6
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.4
+     ],
+     [
+      0.2,
+      1
+     ],
+     [
+      0.8,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "cells",
+      "op": "voronoi",
+      "scale": [
+       4,
+       4
+      ],
+      "speed": [
+       2,
+       -1.5
+      ],
+      "seed": 9
+     },
+     {
+      "id": "lines",
+      "op": "remap",
+      "in": "cells",
+      "from": [
+       0.4,
+       0.6
+      ],
+      "power": 2
+     },
+     {
+      "id": "ball",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 1,
+      "thickness": 0.3
+     },
+     {
+      "id": "zap",
+      "op": "math",
+      "fn": "multiply",
+      "a": "lines",
+      "b": "ball"
+     },
+     {
+      "id": "core",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 0.35,
+      "thickness": 1.0
+     },
+     {
+      "id": "body",
+      "op": "math",
+      "fn": "max",
+      "a": "zap",
+      "b": "core"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "body",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "body",
+    "emission": {
+     "curve": [
+      [
+       0,
+       2
+      ],
+      [
+       0.2,
+       4
+      ],
+      [
+       1,
+       1.5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "charge_drawn",
+   "type": "sprite",
+   "role": "core",
+   "start": 0,
+   "life": 0.3,
+   "follow": "hand",
+   "size": [
+    4.2,
+    4.2
+   ],
+   "comment": "Hand-drawn charge: KanaWorks fire_charge_01 (8x8, 30fps, frames 6-14, like 01 v6).",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.6
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_charge",
+      "fps": 30,
+      "start": 6,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.8
+   }
+  },
+  {
+   "id": "gather_ring",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0,
+   "life": 0.3,
+   "follow": "hand",
+   "comment": "A thin ring closes on the hand before the first hop.",
+   "size": {
+    "curve": [
+     [
+      0,
+      2.4
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "ease": "in"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.15
+     ],
+     [
+      0.6,
+      0.6
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "ring",
+      "op": "shape",
+      "shape": "ring",
+      "radius": 0.85,
+      "thickness": 0.07,
+      "softness": 0.04
+     },
+     {
+      "id": "p",
+      "op": "polar"
+     },
+     {
+      "id": "crackle",
+      "op": "noise",
+      "uv": "p",
+      "scale": [
+       12,
+       1
+      ],
+      "speed": [
+       3,
+       0
+      ],
+      "octaves": 2,
+      "seed": 4
+     },
+     {
+      "id": "broken",
+      "op": "remap",
+      "in": "crackle",
+      "from": [
+       0.35,
+       0.65
+      ],
+      "to": [
+       0.15,
+       1
+      ]
+     },
+     {
+      "id": "a",
+      "op": "math",
+      "fn": "multiply",
+      "a": "ring",
+      "b": "broken"
+     }
+    ],
+    "color": "$primary",
+    "alpha": "a",
+    "emission": 3
+   }
+  },
+  {
+   "id": "m1_glow",
+   "type": "beam",
+   "role": "glow",
+   "start": 0.3,
+   "life": 0.45,
+   "shape": "straight",
+   "from": "sky1",
+   "to": "g1",
+   "jitter": 0.05,
+   "detail": 5,
+   "roughness": 0.6,
+   "strike_rate": 24,
+   "branches": 0,
+   "seed": 41,
+   "width": {
+    "curve": [
+     [
+      0,
+      1.3
+     ],
+     [
+      0.5,
+      1.105
+     ],
+     [
+      1,
+      0.3
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.85
+     ],
+     [
+      0.22,
+      0.34
+     ],
+     [
+      0.3,
+      0.85
+     ],
+     [
+      0.42,
+      0.297
+     ],
+     [
+      0.52,
+      0.722
+     ],
+     [
+      0.66,
+      0.17
+     ],
+     [
+      0.76,
+      0.383
+     ],
+     [
+      0.88,
+      0.085
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "ease": "hold"
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "sweep",
+      "op": "mask",
+      "axis": "u",
+      "start": -1,
+      "end": {
+       "curve": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         1.05
+        ]
+       ],
+       "ease": "out"
+      },
+      "feather_start": 0.1,
+      "feather_end": 0.05
+     },
+     {
+      "id": "line",
+      "op": "mask",
+      "axis": "v",
+      "start": 0,
+      "end": 1,
+      "feather_start": 0.1,
+      "feather_end": 0.1
+     },
+     {
+      "id": "soft",
+      "op": "remap",
+      "in": "line",
+      "power": 2
+     },
+     {
+      "id": "a",
+      "op": "math",
+      "fn": "multiply",
+      "a": "soft",
+      "b": "sweep"
+     }
+    ],
+    "color": "$secondary",
+    "alpha": "a",
+    "emission": 1.8
+   },
+   "comment": "Meteor streak glow: straight beam, sweep grows sky -> ground."
+  },
+  {
+   "id": "m1_core",
+   "type": "beam",
+   "role": "core",
+   "start": 0.3,
+   "life": 0.45,
+   "shape": "straight",
+   "from": "sky1",
+   "to": "g1",
+   "jitter": 0.05,
+   "detail": 5,
+   "roughness": 0.6,
+   "strike_rate": 24,
+   "branches": 0,
+   "seed": 41,
+   "width": {
+    "curve": [
+     [
+      0,
+      0.45
+     ],
+     [
+      1,
+      0.12
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.22,
+      0.4
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      0.42,
+      0.35
+     ],
+     [
+      0.52,
+      0.85
+     ],
+     [
+      0.66,
+      0.2
+     ],
+     [
+      0.76,
+      0.45
+     ],
+     [
+      0.88,
+      0.1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "hold"
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "sweep",
+      "op": "mask",
+      "axis": "u",
+      "start": -1,
+      "end": {
+       "curve": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         1.05
+        ]
+       ],
+       "ease": "out"
+      },
+      "feather_start": 0.1,
+      "feather_end": 0.02
+     },
+     {
+      "id": "line",
+      "op": "mask",
+      "axis": "v",
+      "start": 0,
+      "end": 1,
+      "feather_start": 0.1,
+      "feather_end": 0.1
+     },
+     {
+      "id": "a",
+      "op": "math",
+      "fn": "multiply",
+      "a": "line",
+      "b": "sweep"
+     },
+     {
+      "id": "cool",
+      "op": "remap",
+      "in": "life",
+      "from": [
+       0,
+       1
+      ],
+      "to": [
+       1,
+       0.55
+      ]
+     },
+     {
+      "id": "hot",
+      "op": "math",
+      "fn": "multiply",
+      "a": "line",
+      "b": "cool"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "hot",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.45,
+        "$primary"
+       ],
+       [
+        0.8,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "a",
+    "emission": {
+     "curve": [
+      [
+       0,
+       4.5
+      ],
+      [
+       0.3,
+       3.5
+      ],
+      [
+       1,
+       2.2
+      ]
+     ]
+    }
+   },
+   "comment": "Meteor streak core."
+  },
+  {
+   "id": "m1_sheet",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.3,
+   "life": 0.45,
+   "comment": "Old 03 meteor.png (4x4 hand-drawn meteor) stretched along the fall path; black background converted to alpha (meteor_a.png, luminance key).",
+   "position": [
+    -1.1,
+    4.075,
+    -1.2
+   ],
+   "rotation": [
+    0,
+    0,
+    -61.320963730619354
+   ],
+   "size": [
+    6.6680206958287105,
+    1.7
+   ],
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.5,
+      0.9
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "meteor_sheet",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       4,
+       4
+      ],
+      "frames": 16
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 2.0
+   }
+  },
+  {
+   "id": "m1_flash",
+   "type": "screen_flash",
+   "role": "flash",
+   "start": 0.75,
+   "life": 0.03,
+   "mode": "flash",
+   "color": "$accent",
+   "amount": 0.22
+  },
+  {
+   "id": "m1_light",
+   "type": "light",
+   "role": "light",
+   "start": 0.75,
+   "life": 0.4,
+   "follow": "t1",
+   "color": "$primary",
+   "range": 4.0,
+   "flicker": 0.5,
+   "flicker_rate": 18,
+   "seed": 5,
+   "energy": {
+    "curve": [
+     [
+      0,
+      1.6
+     ],
+     [
+      0.25,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "out"
+   }
+  },
+  {
+   "id": "m1_halo",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.75,
+   "life": 0.3,
+   "follow": "t1",
+   "size": 2.8,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.25,
+      0.75
+     ],
+     [
+      0.8,
+      0.45
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 1,
+      "thickness": 0.8
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "g",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.7,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "g",
+    "emission": 1.6
+   }
+  },
+  {
+   "id": "m1_flare",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.75,
+   "life": 0.16,
+   "follow": "t1",
+   "size": {
+    "curve": [
+     [
+      0,
+      2.2
+     ],
+     [
+      1,
+      0.9
+     ]
+    ],
+    "ease": "out"
+   },
+   "rotation": [
+    0,
+    0,
+    12
+   ],
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.5,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "star",
+      "op": "shape",
+      "shape": "star",
+      "points": 4,
+      "radius": 1,
+      "thickness": 0.09,
+      "softness": 0.03
+     },
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 0.3,
+      "thickness": 0.9
+     },
+     {
+      "id": "body",
+      "op": "math",
+      "fn": "max",
+      "a": "star",
+      "b": "g"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "body",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "body",
+    "emission": {
+     "curve": [
+      [
+       0,
+       3.5
+      ],
+      [
+       1,
+       1.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "m1_impact",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.75,
+   "life": 0.5,
+   "follow": "t1",
+   "size": [
+    5.5,
+    5.5
+   ],
+   "comment": "Hand-drawn hit burst: KanaWorks fire_impact_01 (8x8, 45fps, frames 0-22).",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.7,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_impact",
+      "fps": 45,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.8
+   }
+  },
+  {
+   "id": "m1_ring",
+   "type": "sprite",
+   "role": "glow",
+   "start": 0.75,
+   "life": 0.5,
+   "follow": "t1",
+   "comment": "Old 03 impact.png (4x4 expanding ring) at the hit point; black background converted to alpha (impact_a.png, luminance key).",
+   "size": {
+    "curve": [
+     [
+      0,
+      1.5
+     ],
+     [
+      1,
+      5.0
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.6,
+      0.6
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "ring_sheet",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       4,
+       4
+      ],
+      "frames": 16
+     }
+    ],
+    "color": "$primary",
+    "alpha": "fb",
+    "emission": 2.0
+   }
+  },
+  {
+   "id": "m1_sparks",
+   "type": "burst",
+   "role": "sparks",
+   "start": 0.75,
+   "count": 26,
+   "seed": 71,
+   "follow": "t1",
+   "emit_shape": "sphere",
+   "emit_size": [
+    0.3,
+    0,
+    0
+   ],
+   "speed": [
+    5,
+    12
+   ],
+   "drag": 5,
+   "gravity": -7,
+   "lifetime": [
+    0.18,
+    0.4
+   ],
+   "size": [
+    0.1,
+    0.2
+   ],
+   "stretch": 0.14,
+   "shape": "spark",
+   "color": [
+    [
+     0,
+     "$core"
+    ],
+    [
+     0.35,
+     "$accent"
+    ],
+    [
+     0.7,
+     "$primary"
+    ],
+    [
+     1,
+     "$secondary"
+    ]
+   ],
+   "emission": 4
+  },
+  {
+   "id": "m2_glow",
+   "type": "beam",
+   "role": "glow",
+   "start": 0.55,
+   "life": 0.45,
+   "shape": "straight",
+   "from": "sky2",
+   "to": "g2",
+   "jitter": 0.05,
+   "detail": 5,
+   "roughness": 0.6,
+   "strike_rate": 24,
+   "branches": 0,
+   "seed": 42,
+   "width": {
+    "curve": [
+     [
+      0,
+      1.3
+     ],
+     [
+      0.5,
+      1.105
+     ],
+     [
+      1,
+      0.3
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.85
+     ],
+     [
+      0.22,
+      0.34
+     ],
+     [
+      0.3,
+      0.85
+     ],
+     [
+      0.42,
+      0.297
+     ],
+     [
+      0.52,
+      0.722
+     ],
+     [
+      0.66,
+      0.17
+     ],
+     [
+      0.76,
+      0.383
+     ],
+     [
+      0.88,
+      0.085
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "ease": "hold"
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "sweep",
+      "op": "mask",
+      "axis": "u",
+      "start": -1,
+      "end": {
+       "curve": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         1.05
+        ]
+       ],
+       "ease": "out"
+      },
+      "feather_start": 0.1,
+      "feather_end": 0.05
+     },
+     {
+      "id": "line",
+      "op": "mask",
+      "axis": "v",
+      "start": 0,
+      "end": 1,
+      "feather_start": 0.1,
+      "feather_end": 0.1
+     },
+     {
+      "id": "soft",
+      "op": "remap",
+      "in": "line",
+      "power": 2
+     },
+     {
+      "id": "a",
+      "op": "math",
+      "fn": "multiply",
+      "a": "soft",
+      "b": "sweep"
+     }
+    ],
+    "color": "$secondary",
+    "alpha": "a",
+    "emission": 1.8
+   },
+   "comment": "Meteor streak glow: straight beam, sweep grows sky -> ground."
+  },
+  {
+   "id": "m2_core",
+   "type": "beam",
+   "role": "core",
+   "start": 0.55,
+   "life": 0.45,
+   "shape": "straight",
+   "from": "sky2",
+   "to": "g2",
+   "jitter": 0.05,
+   "detail": 5,
+   "roughness": 0.6,
+   "strike_rate": 24,
+   "branches": 0,
+   "seed": 42,
+   "width": {
+    "curve": [
+     [
+      0,
+      0.45
+     ],
+     [
+      1,
+      0.12
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.22,
+      0.4
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      0.42,
+      0.35
+     ],
+     [
+      0.52,
+      0.85
+     ],
+     [
+      0.66,
+      0.2
+     ],
+     [
+      0.76,
+      0.45
+     ],
+     [
+      0.88,
+      0.1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "hold"
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "sweep",
+      "op": "mask",
+      "axis": "u",
+      "start": -1,
+      "end": {
+       "curve": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         1.05
+        ]
+       ],
+       "ease": "out"
+      },
+      "feather_start": 0.1,
+      "feather_end": 0.02
+     },
+     {
+      "id": "line",
+      "op": "mask",
+      "axis": "v",
+      "start": 0,
+      "end": 1,
+      "feather_start": 0.1,
+      "feather_end": 0.1
+     },
+     {
+      "id": "a",
+      "op": "math",
+      "fn": "multiply",
+      "a": "line",
+      "b": "sweep"
+     },
+     {
+      "id": "cool",
+      "op": "remap",
+      "in": "life",
+      "from": [
+       0,
+       1
+      ],
+      "to": [
+       1,
+       0.55
+      ]
+     },
+     {
+      "id": "hot",
+      "op": "math",
+      "fn": "multiply",
+      "a": "line",
+      "b": "cool"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "hot",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.45,
+        "$primary"
+       ],
+       [
+        0.8,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "a",
+    "emission": {
+     "curve": [
+      [
+       0,
+       4.5
+      ],
+      [
+       0.3,
+       3.5
+      ],
+      [
+       1,
+       2.2
+      ]
+     ]
+    }
+   },
+   "comment": "Meteor streak core."
+  },
+  {
+   "id": "m2_sheet",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.55,
+   "life": 0.45,
+   "comment": "Old 03 meteor.png (4x4 hand-drawn meteor) stretched along the fall path; black background converted to alpha (meteor_a.png, luminance key).",
+   "position": [
+    2.0,
+    4.075,
+    0.9
+   ],
+   "rotation": [
+    0,
+    0,
+    -61.320963730619354
+   ],
+   "size": [
+    6.6680206958287105,
+    1.7
+   ],
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.5,
+      0.9
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "meteor_sheet",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       4,
+       4
+      ],
+      "frames": 16
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 2.0
+   }
+  },
+  {
+   "id": "m2_flash",
+   "type": "screen_flash",
+   "role": "flash",
+   "start": 1.0,
+   "life": 0.03,
+   "mode": "flash",
+   "color": "$accent",
+   "amount": 0.22
+  },
+  {
+   "id": "m2_light",
+   "type": "light",
+   "role": "light",
+   "start": 1.0,
+   "life": 0.4,
+   "follow": "t2",
+   "color": "$primary",
+   "range": 4.0,
+   "flicker": 0.5,
+   "flicker_rate": 18,
+   "seed": 5,
+   "energy": {
+    "curve": [
+     [
+      0,
+      1.6
+     ],
+     [
+      0.25,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "out"
+   }
+  },
+  {
+   "id": "m2_halo",
+   "type": "sprite",
+   "role": "glow",
+   "start": 1.0,
+   "life": 0.3,
+   "follow": "t2",
+   "size": 2.8,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.25,
+      0.75
+     ],
+     [
+      0.8,
+      0.45
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 1,
+      "thickness": 0.8
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "g",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.7,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "g",
+    "emission": 1.6
+   }
+  },
+  {
+   "id": "m2_flare",
+   "type": "sprite",
+   "role": "glow",
+   "start": 1.0,
+   "life": 0.16,
+   "follow": "t2",
+   "size": {
+    "curve": [
+     [
+      0,
+      2.2
+     ],
+     [
+      1,
+      0.9
+     ]
+    ],
+    "ease": "out"
+   },
+   "rotation": [
+    0,
+    0,
+    12
+   ],
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.5,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "star",
+      "op": "shape",
+      "shape": "star",
+      "points": 4,
+      "radius": 1,
+      "thickness": 0.09,
+      "softness": 0.03
+     },
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 0.3,
+      "thickness": 0.9
+     },
+     {
+      "id": "body",
+      "op": "math",
+      "fn": "max",
+      "a": "star",
+      "b": "g"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "body",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "body",
+    "emission": {
+     "curve": [
+      [
+       0,
+       3.5
+      ],
+      [
+       1,
+       1.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "m2_impact",
+   "type": "sprite",
+   "role": "core",
+   "start": 1.0,
+   "life": 0.5,
+   "follow": "t2",
+   "size": [
+    5.5,
+    5.5
+   ],
+   "comment": "Hand-drawn hit burst: KanaWorks fire_impact_01 (8x8, 45fps, frames 0-22).",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.7,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_impact",
+      "fps": 45,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.8
+   }
+  },
+  {
+   "id": "m2_ring",
+   "type": "sprite",
+   "role": "glow",
+   "start": 1.0,
+   "life": 0.5,
+   "follow": "t2",
+   "comment": "Old 03 impact.png (4x4 expanding ring) at the hit point; black background converted to alpha (impact_a.png, luminance key).",
+   "size": {
+    "curve": [
+     [
+      0,
+      1.5
+     ],
+     [
+      1,
+      5.0
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.6,
+      0.6
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "ring_sheet",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       4,
+       4
+      ],
+      "frames": 16
+     }
+    ],
+    "color": "$primary",
+    "alpha": "fb",
+    "emission": 2.0
+   }
+  },
+  {
+   "id": "m2_sparks",
+   "type": "burst",
+   "role": "sparks",
+   "start": 1.0,
+   "count": 26,
+   "seed": 72,
+   "follow": "t2",
+   "emit_shape": "sphere",
+   "emit_size": [
+    0.3,
+    0,
+    0
+   ],
+   "speed": [
+    5,
+    12
+   ],
+   "drag": 5,
+   "gravity": -7,
+   "lifetime": [
+    0.18,
+    0.4
+   ],
+   "size": [
+    0.1,
+    0.2
+   ],
+   "stretch": 0.14,
+   "shape": "spark",
+   "color": [
+    [
+     0,
+     "$core"
+    ],
+    [
+     0.35,
+     "$accent"
+    ],
+    [
+     0.7,
+     "$primary"
+    ],
+    [
+     1,
+     "$secondary"
+    ]
+   ],
+   "emission": 4
+  },
+  {
+   "id": "m3_glow",
+   "type": "beam",
+   "role": "glow",
+   "start": 0.8,
+   "life": 0.45,
+   "shape": "straight",
+   "from": "sky3",
+   "to": "g3",
+   "jitter": 0.05,
+   "detail": 5,
+   "roughness": 0.6,
+   "strike_rate": 24,
+   "branches": 0,
+   "seed": 43,
+   "width": {
+    "curve": [
+     [
+      0,
+      1.3
+     ],
+     [
+      0.5,
+      1.105
+     ],
+     [
+      1,
+      0.3
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.85
+     ],
+     [
+      0.22,
+      0.34
+     ],
+     [
+      0.3,
+      0.85
+     ],
+     [
+      0.42,
+      0.297
+     ],
+     [
+      0.52,
+      0.722
+     ],
+     [
+      0.66,
+      0.17
+     ],
+     [
+      0.76,
+      0.383
+     ],
+     [
+      0.88,
+      0.085
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "ease": "hold"
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "sweep",
+      "op": "mask",
+      "axis": "u",
+      "start": -1,
+      "end": {
+       "curve": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         1.05
+        ]
+       ],
+       "ease": "out"
+      },
+      "feather_start": 0.1,
+      "feather_end": 0.05
+     },
+     {
+      "id": "line",
+      "op": "mask",
+      "axis": "v",
+      "start": 0,
+      "end": 1,
+      "feather_start": 0.1,
+      "feather_end": 0.1
+     },
+     {
+      "id": "soft",
+      "op": "remap",
+      "in": "line",
+      "power": 2
+     },
+     {
+      "id": "a",
+      "op": "math",
+      "fn": "multiply",
+      "a": "soft",
+      "b": "sweep"
+     }
+    ],
+    "color": "$secondary",
+    "alpha": "a",
+    "emission": 1.8
+   },
+   "comment": "Meteor streak glow: straight beam, sweep grows sky -> ground."
+  },
+  {
+   "id": "m3_core",
+   "type": "beam",
+   "role": "core",
+   "start": 0.8,
+   "life": 0.45,
+   "shape": "straight",
+   "from": "sky3",
+   "to": "g3",
+   "jitter": 0.05,
+   "detail": 5,
+   "roughness": 0.6,
+   "strike_rate": 24,
+   "branches": 0,
+   "seed": 43,
+   "width": {
+    "curve": [
+     [
+      0,
+      0.45
+     ],
+     [
+      1,
+      0.12
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.22,
+      0.4
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      0.42,
+      0.35
+     ],
+     [
+      0.52,
+      0.85
+     ],
+     [
+      0.66,
+      0.2
+     ],
+     [
+      0.76,
+      0.45
+     ],
+     [
+      0.88,
+      0.1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "hold"
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "sweep",
+      "op": "mask",
+      "axis": "u",
+      "start": -1,
+      "end": {
+       "curve": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         1.05
+        ]
+       ],
+       "ease": "out"
+      },
+      "feather_start": 0.1,
+      "feather_end": 0.02
+     },
+     {
+      "id": "line",
+      "op": "mask",
+      "axis": "v",
+      "start": 0,
+      "end": 1,
+      "feather_start": 0.1,
+      "feather_end": 0.1
+     },
+     {
+      "id": "a",
+      "op": "math",
+      "fn": "multiply",
+      "a": "line",
+      "b": "sweep"
+     },
+     {
+      "id": "cool",
+      "op": "remap",
+      "in": "life",
+      "from": [
+       0,
+       1
+      ],
+      "to": [
+       1,
+       0.55
+      ]
+     },
+     {
+      "id": "hot",
+      "op": "math",
+      "fn": "multiply",
+      "a": "line",
+      "b": "cool"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "hot",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.45,
+        "$primary"
+       ],
+       [
+        0.8,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "a",
+    "emission": {
+     "curve": [
+      [
+       0,
+       4.5
+      ],
+      [
+       0.3,
+       3.5
+      ],
+      [
+       1,
+       2.2
+      ]
+     ]
+    }
+   },
+   "comment": "Meteor streak core."
+  },
+  {
+   "id": "m3_sheet",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.8,
+   "life": 0.45,
+   "comment": "Old 03 meteor.png (4x4 hand-drawn meteor) stretched along the fall path; black background converted to alpha (meteor_a.png, luminance key).",
+   "position": [
+    5.050000000000001,
+    4.075,
+    -0.4
+   ],
+   "rotation": [
+    0,
+    0,
+    -61.320963730619354
+   ],
+   "size": [
+    6.6680206958287105,
+    1.7
+   ],
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.5,
+      0.9
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "meteor_sheet",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       4,
+       4
+      ],
+      "frames": 16
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 2.0
+   }
+  },
+  {
+   "id": "m3_flash",
+   "type": "screen_flash",
+   "role": "flash",
+   "start": 1.25,
+   "life": 0.03,
+   "mode": "flash",
+   "color": "$accent",
+   "amount": 0.22
+  },
+  {
+   "id": "m3_light",
+   "type": "light",
+   "role": "light",
+   "start": 1.25,
+   "life": 0.4,
+   "follow": "t3",
+   "color": "$primary",
+   "range": 4.0,
+   "flicker": 0.5,
+   "flicker_rate": 18,
+   "seed": 5,
+   "energy": {
+    "curve": [
+     [
+      0,
+      1.6
+     ],
+     [
+      0.25,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "out"
+   }
+  },
+  {
+   "id": "m3_halo",
+   "type": "sprite",
+   "role": "glow",
+   "start": 1.25,
+   "life": 0.3,
+   "follow": "t3",
+   "size": 2.8,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.25,
+      0.75
+     ],
+     [
+      0.8,
+      0.45
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 1,
+      "thickness": 0.8
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "g",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.7,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "g",
+    "emission": 1.6
+   }
+  },
+  {
+   "id": "m3_flare",
+   "type": "sprite",
+   "role": "glow",
+   "start": 1.25,
+   "life": 0.16,
+   "follow": "t3",
+   "size": {
+    "curve": [
+     [
+      0,
+      2.2
+     ],
+     [
+      1,
+      0.9
+     ]
+    ],
+    "ease": "out"
+   },
+   "rotation": [
+    0,
+    0,
+    12
+   ],
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.5,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "star",
+      "op": "shape",
+      "shape": "star",
+      "points": 4,
+      "radius": 1,
+      "thickness": 0.09,
+      "softness": 0.03
+     },
+     {
+      "id": "g",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 0.3,
+      "thickness": 0.9
+     },
+     {
+      "id": "body",
+      "op": "math",
+      "fn": "max",
+      "a": "star",
+      "b": "g"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "body",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "body",
+    "emission": {
+     "curve": [
+      [
+       0,
+       3.5
+      ],
+      [
+       1,
+       1.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "m3_impact",
+   "type": "sprite",
+   "role": "core",
+   "start": 1.25,
+   "life": 0.5,
+   "follow": "t3",
+   "size": [
+    6.5,
+    6.5
+   ],
+   "comment": "Hand-drawn hit burst: KanaWorks fire_impact_01 (8x8, 45fps, frames 0-22).",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.7,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_impact",
+      "fps": 45,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.8
+   }
+  },
+  {
+   "id": "m3_ring",
+   "type": "sprite",
+   "role": "glow",
+   "start": 1.25,
+   "life": 0.5,
+   "follow": "t3",
+   "comment": "Old 03 impact.png (4x4 expanding ring) at the hit point; black background converted to alpha (impact_a.png, luminance key).",
+   "size": {
+    "curve": [
+     [
+      0,
+      1.5
+     ],
+     [
+      1,
+      5.0
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.6,
+      0.6
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "ring_sheet",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       4,
+       4
+      ],
+      "frames": 16
+     }
+    ],
+    "color": "$primary",
+    "alpha": "fb",
+    "emission": 2.0
+   }
+  },
+  {
+   "id": "m3_sparks",
+   "type": "burst",
+   "role": "sparks",
+   "start": 1.25,
+   "count": 26,
+   "seed": 73,
+   "follow": "t3",
+   "emit_shape": "sphere",
+   "emit_size": [
+    0.3,
+    0,
+    0
+   ],
+   "speed": [
+    5,
+    12
+   ],
+   "drag": 5,
+   "gravity": -7,
+   "lifetime": [
+    0.18,
+    0.4
+   ],
+   "size": [
+    0.1,
+    0.2
+   ],
+   "stretch": 0.14,
+   "shape": "spark",
+   "color": [
+    [
+     0,
+     "$core"
+    ],
+    [
+     0.35,
+     "$accent"
+    ],
+    [
+     0.7,
+     "$primary"
+    ],
+    [
+     1,
+     "$secondary"
+    ]
+   ],
+   "emission": 4
+  },
+  {
+   "id": "m3_rock",
+   "type": "sprite",
+   "role": "core",
+   "start": 1.25,
+   "life": 0.5,
+   "follow": "t3",
+   "size": [
+    6.0,
+    6.0
+   ],
+   "comment": "Hand-drawn rock burst: KanaWorks rock_impact_01 (8x8, 45fps, frames 0-22).",
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.7,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_rock",
+      "fps": 45,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.8
+   }
+  },
+  {
+   "id": "m3_column",
+   "type": "sprite",
+   "role": "core",
+   "start": 1.25,
+   "life": 0.5,
+   "comment": "Finisher: KanaWorks rock_column_01 erupts from the ground at t3 (8x7, 30fps, frames 0-15).",
+   "position": [
+    6.65,
+    2.6,
+    -0.4
+   ],
+   "size": [
+    3.4,
+    5.4
+   ],
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.7,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_column",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       7
+      ],
+      "frames": 56
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 2.2
+   }
+  }
+ ],
+ "assets": {
+  "sakuga_charge": {
+   "path": "res://textures/fire_charge_01.png",
+   "tiles": "none"
+  },
+  "sakuga_impact": {
+   "path": "res://textures/fire_impact_01.png",
+   "tiles": "none"
+  },
+  "sakuga_rock": {
+   "path": "res://textures/rock_impact_01.png",
+   "tiles": "none"
+  },
+  "sakuga_column": {
+   "path": "res://textures/rock_column_01.png",
+   "tiles": "none"
+  },
+  "meteor_sheet": {
+   "path": "res://textures/meteor_a.png",
+   "tiles": "none"
+  },
+  "ring_sheet": {
+   "path": "res://textures/impact_a.png",
+   "tiles": "none"
+  }
+ }
+}
