@@ -1,0 +1,325 @@
+{
+ "engine_tested": "Godot 4.7",
+ "flipbook": {
+  "fps": 30,
+  "frames": 16,
+  "grid": "4x4",
+  "size_px": 512
+ },
+ "how_made": "v2 FIX（2026-12-20，Lee 批准只修兩處）：maneki-vfx JSON 規格 vfx/poison_fog.vfx.json（godot-v2，validate 零錯誤零警告），舞台／時間軸／法師／木樁靶沿用 v1。修法：(1) 1.5 秒殘留毒霧尖刺→柔霧：查 flipbook 證實 KanaWorks poison_impact_03 全部 64 格都是放射狀尖刺，loop_range 30-63 也一樣，所以改成殘留期 fog_cloud 透明度淡到 0、晚期縮小，改由自繪柔霧 fog_puff（PIL 圓潤綠紫霧團）主導殘留期，透明度留 0.8 到循環結束、長到 6.5；toxic_aura 生命 0.9→0.7（1.32 秒前消失）。(2) 0.8 秒爆發中心偏白→去白：漸層頂色 $core 由近白 #f2ffd8 改飽和綠 #8fff4a；burst_drawn 跳過 impact_01 前 4 格實心白盤、發光 1.6→0.9；fog_cloud 跳過 impact_03 前 5 格實心白盤、發光 1.4→1.0；fog_puff 發光 2.0→1.2；target_light 峰值能量 1.8→1.0。錄製 1 次定稿（take 1）。成品 07-poison-fog-v2-prompt.mp4，Godot 4.7 實錄，960x540、30fps、7.2 秒、4 個循環。2026-12-21 Lee 批准過關（「過了，直接推 GitHub，08–13 開工」），推 GitHub。",
+ "id": "07",
+ "layers": [
+  {
+   "blend": "add",
+   "duration_s": 0.4,
+   "file": "textures/poison_charge_01.png（KanaWorks 手繪，見 source.files）",
+   "role": "詠唱聚能手繪：8x8 flipbook，30fps 播第 6 格起，quad 5.2，雙手之間",
+   "start_s": 0.0
+  },
+  {
+   "blend": "add",
+   "duration_s": 0.22,
+   "file": "textures/poison_projectile_01.png（KanaWorks 手繪，見 source.files）",
+   "role": "飛行毒球：8x5 flipbook，40fps 循環，quad 2.4，貝茲弧線手→木樁靶胸口（0.40–0.62）",
+   "start_s": 0.4
+  },
+  {
+   "blend": "add",
+   "duration_s": 0.3,
+   "file": "(maneki trail 程序）",
+   "role": "毒球拖尾：綠色 ribbon，寬 0.55，跟毒球同一條貝茲路徑",
+   "start_s": 0.4
+  },
+  {
+   "blend": "add",
+   "duration_s": 0.5,
+   "file": "textures/poison_impact_01.png（KanaWorks 手繪，見 source.files）",
+   "role": "毒霧手繪爆發：8x8 flipbook，45fps 播 0–22 格，quad 5.0，木樁靶胸口，提早淡出防過曝",
+   "start_s": 0.62
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.18,
+   "file": "textures/poison_impact_03.png（KanaWorks 手繪，見 source.files）",
+   "role": "殘留毒霧雲：8x8 flipbook，30fps 播 0–40 格，3.8 長到 7.5、晚期縮到 5.0 露出毒池，透明度留 0.65 到循環結束",
+   "start_s": 0.62
+  },
+  {
+   "blend": "add",
+   "duration_s": 0.9,
+   "file": "textures/poison_aura_01.png（KanaWorks 手繪，見 source.files）",
+   "role": "毒氣環：8x5 flipbook，30fps 循環，2.6x4.6 直立，木樁靶腳下升起",
+   "start_s": 0.62
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.18,
+   "file": "textures/poison_fog_burst.png（本專案自繪，MIT）",
+   "role": "自繪毒霧：4x4 flipbook，16fps，3.0 長到 6.5，毒霧雲下的第二層柔霧",
+   "start_s": 0.62
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.0,
+   "file": "(maneki burst 程序）",
+   "role": "毒霧綠紫火花：30 顆，速度 2–6，往上飄（gravity -2），木樁靶身上；0.90 秒再一波 16 顆慢速毒點",
+   "start_s": 0.62
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.8,
+   "file": "textures/rune_circle.png",
+   "role": "B 法師腳下魔法陣外環：16 格 flipbook（shader 逐格播），直徑 6.4，綠色；發射後留 0.30 殘光到命中，命中後淡出",
+   "start_s": 0.0
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.8,
+   "file": "textures/circle_inner_v8.png",
+   "role": "B 法師腳下魔法陣內環：三角＋內圈＋刻度，綠色，逆時針轉，殘光同外環",
+   "start_s": 0.0
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.8,
+   "file": "textures/rune_circle.png",
+   "role": "B 木樁靶腳下魔法陣外環：毒球飛行時逐格亮起（0.40–0.92），命中後維持，1.10 後淡到 0.15 留到循環結束",
+   "start_s": 0.4
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.18,
+   "file": "textures/poison_pool.png（本專案自繪，MIT）",
+   "role": "B 地面毒池（招牌）：7.5x4.6 綠紫水窪＋氣泡，命中後 0.48 秒擴滿，透明度 0.9→0.8 留到循環結束，靜幀也一眼看見",
+   "start_s": 0.62
+  },
+  {
+   "blend": "add",
+   "duration_s": 0.14,
+   "file": "textures/pillar_tex.png",
+   "role": "B 光柱：0.28 秒起沖天，綠色，發射後 0.15 秒收掉（詠唱 climax）",
+   "start_s": 0.28
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.8,
+   "file": "textures/glow.png",
+   "role": "A 遠景背景：5 團遠方綠紫毒光（直徑 7-10、透明度 0.16-0.22）＋ 2 片暗煙剪影，動得最慢；另有中遠景光暈跟著施法重心 x 跑",
+   "start_s": 0.0
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.8,
+   "file": "textures/sparks.png",
+   "role": "D 近景綠色毒星散射：發射器錨點跟著施法重心 x 跑，40/s、顆粒 0.35-0.85，綠色調",
+   "start_s": 0.0
+  },
+  {
+   "blend": "add",
+   "duration_s": 1.8,
+   "file": "textures/smoke.png",
+   "role": "E 前景煙霧：畫面上緣 3 團＋下緣 2 團大煙（透明度 0.26-0.30），鏡頭橫移時快速掃過畫面邊緣",
+   "start_s": 0.0
+  }
+ ],
+ "name": "毒霧爆發",
+ "notes": [
+  "v1 是 06 v2 過關後第一個照同一方法做的新效果（2026-12-19）：maneki-vfx 提示詞驅動 JSON 規格＋KanaWorks 手繪 flipbook＋Godot 4.7 實錄＋等角 2.5D 舞台。主文是 Claude 的工作，不寫不發；2026-12-21 推 GitHub；01–06 完全沒動。",
+  "KanaWorks 選型：catalog suggest 對「poison fog burst lingering toxic cloud」首選就是 poison_impact_03（miasma，毒雲地面 AoE，loop_range 30–63 是殘留雲）＋ poison_impact_02（acid puddle）；飛行鏈用 poison_charge_01 → poison_projectile_01 → poison_impact_01。impact_02（酸液水窪）沒進 maneki——它是 ground orientation，在 maneki billboard sprite 裡無法平鋪，地面殘留改由 main.gd 的自繪毒池貼圖擔任。",
+  "v1 抽查（take 2，0.2／0.4／0.6／0.8／1.5／1.8 秒，跟 06 v2 同時間點比）：0.2 秒詠唱起手、法師站綠色法陣上、雙手聚綠紫毒光（06 同時間是金光球，07 的聚能球略小）；0.4 秒發射瞬間、綠色聚能柱沖天、木樁靶腳下法陣剛亮；0.6 秒毒球飛行末段、毒球拖尾＋木樁靶腳下法陣全亮；0.8 秒巨大綠色毒霧爆發、木樁靶頭部在霧裡看得見、法陣在底部；1.5 秒地面毒池一眼看見（大片綠色水窪＋紫邊＋氣泡）、木樁靶全身病態綠、踉蹌後仰、殘留毒霧在頭頂；1.8 秒循環接點乾淨、木樁靶恢復站直原色、法師重新詠唱，只剩右下角幾顆毒點餘燼。",
+  "v1 錄製修掉的問題：take 1 爆發中心過曝成白黃太陽（跟 06 v2 同款毛病）、1.5 秒毒池被霧雲蓋住看不見。修法：burst_drawn 提早淡出（0.4 降到 0.6）、fog_cloud 發光 2.0→1.4、toxic_aura 發光 2.0→1.5、burst_flash 0.15→0.10、毒池平面 5.5x3.4→7.5x4.6、霧雲晚期 6.5 縮到 5.0 露出毒池、霧雲中心抬高到 y=1.9。take 2 定稿。",
+  "v1 仍粗糙之處（誠實記錄）：1.5 秒殘留毒霧是尖刺狀的火舌形（poison_impact_03 晚期格＋aura 的形狀），不像柔霧，柔霧層（自繪 fog_puff）到那時已經很淡；0.8 秒爆發中心仍偏白，約 0.15 秒木樁靶幾乎看不見（跟 06 v2 同款）；0.2 秒聚能球比 06 的金光球小一圈；法師仍是幾何剪影（沿用 01 v8，未重畫）；0.4 秒詠唱柱是一根筆直綠柱，看起來像光劍；循環接點 1.8 秒右下角有幾顆上一圈毒點餘燼未散（跟 06 v2 同款）；毒球飛行中段（0.5–0.6 秒）本體偏小，主要靠拖尾帶飛行感。",
+  "v1 授權：影片含 KanaWorks SAKUGA 手繪素材（poison_charge_01／poison_projectile_01／poison_impact_01／poison_impact_03／poison_aura_01），公開使用須署名 VFX: KanaWorks_AI (@KanaWorks_AI)，素材不得以素材包形式再發佈——五張原圖只在 godot-v1/textures/（本機），不進公開倉庫，推 GitHub 時改下載連結作法，跟 01 v9／02 v2／06 v2 一樣。maneki-vfx MIT；毒池／毒霧／毒球三張 512x512 4x4 flipbook 是本專案 PIL 自繪，一樣 MIT；法陣貼圖（rune_circle／circle_inner_v8）沿用 01 的，無授權問題。",
+  "v2 抽查（take 1，0.75／0.8／1.45／1.5 秒，逐格跟 v1 同時間點比）：0.75 秒爆發中心已是綠色放射狀、木樁靶頭看得見、無白核；0.8 秒同上，爆發全綠無白；1.45 秒殘留毒霧是圓潤綠紫柔霧團、無尖刺、木樁靶全身看得見、毒池在腳下；1.5 秒同上。兩處缺點一眼可見已修掉。其餘沿用 v1：0.2 秒聚能球略小、法師幾何剪影、0.4 秒詠唱柱像光劍、1.8 秒接點右下角幾顆毒點餘燼、毒球飛行中段本體偏小——本次不修（Lee 只批准兩處）。",
+  "v2 關鍵發現（寫進修法依據）：poison_impact_03（miasma）64 格全是放射尖刺形，catalog 的 loop_range 30-63 並不是柔雲，所以殘留期不能靠換格解決，只能讓它淡出、改自繪柔霧主導。poison_impact_01 前 4 格是實心白盤，是 0.8 秒白核的主因之一。"
+ ],
+ "params": [
+  {
+   "meaning": "一次完整循環多久（沿用 01 v9）",
+   "name": "LOOP",
+   "unit": "秒",
+   "value": 1.8
+  },
+  {
+   "meaning": "詠唱時間（法陣出現→聚能→光柱→發射）",
+   "name": "CAST",
+   "unit": "秒",
+   "value": 0.4
+  },
+  {
+   "meaning": "毒球發射時刻",
+   "name": "LAUNCH",
+   "unit": "秒",
+   "value": 0.4
+  },
+  {
+   "meaning": "毒霧命中時刻",
+   "name": "HIT",
+   "unit": "秒",
+   "value": 0.62
+  },
+  {
+   "meaning": "毒霧擴散結束／殘留開始時刻",
+   "name": "SPREAD_END",
+   "unit": "秒",
+   "value": 1.1
+  },
+  {
+   "meaning": "毒球飛行時間（手→木樁靶胸口，貝茲弧線）",
+   "name": "FLIGHT",
+   "unit": "秒",
+   "value": 0.22
+  },
+  {
+   "meaning": "毒球 quad 大小",
+   "name": "ORB_SIZE",
+   "unit": "單位",
+   "value": 2.4
+  },
+  {
+   "meaning": "毒霧手繪爆發播放速度（45fps 播 0–22 格，沿用 01 v6）",
+   "name": "IMPACT_FPS",
+   "unit": "格/秒",
+   "value": 45
+  },
+  {
+   "meaning": "毒霧手繪爆發 quad 大小",
+   "name": "IMPACT_SIZE",
+   "unit": "單位",
+   "value": 5.0
+  },
+  {
+   "meaning": "殘留毒霧雲 quad 大小（由 3.8 長到 7.5、晚期縮到 5.0）",
+   "name": "FOG_SIZE",
+   "unit": "單位",
+   "value": "3.8->7.5->5.0"
+  },
+  {
+   "meaning": "地面毒池平面大小（命中後擴到滿版）",
+   "name": "POOL_SIZE",
+   "unit": "單位",
+   "value": "7.5x4.6"
+  },
+  {
+   "meaning": "地面毒池透明度（命中後 0.9，留到循環結束 0.8）",
+   "name": "POOL_ALPHA",
+   "unit": "",
+   "value": "0.9->0.8"
+  },
+  {
+   "meaning": "法陣外環直徑（沿用 01 v5）",
+   "name": "CIRCLE_OUTER",
+   "unit": "單位",
+   "value": 6.4
+  },
+  {
+   "meaning": "法陣發射後殘光透明度（留到命中，命中後淡出）",
+   "name": "CIRCLE_AFTERGLOW",
+   "unit": "",
+   "value": 0.3
+  },
+  {
+   "meaning": "木樁靶中毒後仰角度（命中後 0.62–1.10 秒，留到循環結束）",
+   "name": "TARGET_STAGGER",
+   "unit": "弧度",
+   "value": 0.22
+  },
+  {
+   "meaning": "等角相機高度（沿用 01 v7）",
+   "name": "CAM_Y",
+   "unit": "",
+   "value": 8.0
+  },
+  {
+   "meaning": "等角相機距離（固定看整條施放線，不跟毒球跑）",
+   "name": "CAM_Z",
+   "unit": "",
+   "value": 13.0
+  },
+  {
+   "meaning": "等角俯角約 30 度，相機 x 固定 -0.9",
+   "name": "CAM_X",
+   "unit": "",
+   "value": -0.9
+  },
+  {
+   "meaning": "漸層頂色（去白關鍵，v2 由近白改飽和綠）",
+   "name": "CORE_COLOR",
+   "unit": "",
+   "value": "#8fff4a"
+  }
+ ],
+ "source": {
+  "asset_license": "KanaWorks_AI VFX Asset License 1.0 (LICENSE.md in source/, Japanese governs; assets NOT open source)",
+  "asset_license_terms": "Free for annual gross revenue under USD 1,000,000 (personal/commercial included, modify allowed). Credit required on every use, visible: VFX: KanaWorks_AI (@KanaWorks_AI). Do NOT redistribute/sell the assets as an asset pack, do NOT claim authorship, do NOT imply endorsement. Revenue USD 1M+ needs a separate license.",
+  "author": "KanaWorks_AI (@KanaWorks_AI) / Tokyo AI Visuals LLC",
+  "code_license": "MIT",
+  "credit": "VFX: KanaWorks_AI (@KanaWorks_AI)",
+  "download_method": "raw.githubusercontent.com file fetch (curl), NOT git clone",
+  "files": [
+   {
+    "cell_px": 256,
+    "dims": "2048x2048 RGBA",
+    "file": "textures/poison_charge_01.png（本機 godot-v1/textures/，不進公開倉庫）",
+    "fps": 30,
+    "frames": 64,
+    "grid": "8x8",
+    "id": "poison_charge_01",
+    "loop": false,
+    "size_bytes": 3005894,
+    "style": "classic"
+   },
+   {
+    "cell_px": 256,
+    "dims": "2048x1280 RGBA",
+    "file": "textures/poison_projectile_01.png（本機 godot-v1/textures/，不進公開倉庫）",
+    "fps": 30,
+    "frames": 40,
+    "grid": "8x5",
+    "id": "poison_projectile_01",
+    "loop": true,
+    "size_bytes": 3113371,
+    "style": "classic"
+   },
+   {
+    "cell_px": 256,
+    "dims": "2048x2048 RGBA",
+    "file": "textures/poison_impact_01.png（本機 godot-v1/textures/，不進公開倉庫）",
+    "fps": 30,
+    "frames": 64,
+    "grid": "8x8",
+    "id": "poison_impact_01",
+    "loop": false,
+    "size_bytes": 4057840,
+    "style": "classic"
+   },
+   {
+    "cell_px": 256,
+    "dims": "2048x2048 RGBA",
+    "file": "textures/poison_impact_03.png（本機 godot-v1/textures/，不進公開倉庫）",
+    "fps": 30,
+    "frames": 64,
+    "grid": "8x8",
+    "id": "poison_impact_03",
+    "loop": false,
+    "size_bytes": 5978934,
+    "style": "miasma"
+   },
+   {
+    "cell_px": "224x400",
+    "dims": "1792x2000 RGBA",
+    "file": "textures/poison_aura_01.png（本機 godot-v1/textures/，不進公開倉庫）",
+    "fps": 30,
+    "frames": 40,
+    "grid": "8x5",
+    "id": "poison_aura_01",
+    "loop": true,
+    "size_bytes": 1851155,
+    "style": "classic"
+   }
+  ],
+  "name": "KanaWorks SAKUGA VFX",
+  "repo": "https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx"
+ },
+ "version": "v2-prompt"
+}
