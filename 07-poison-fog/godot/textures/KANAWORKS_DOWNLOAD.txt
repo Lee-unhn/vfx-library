@@ -1,0 +1,8 @@
+v2 範例需要五張 KanaWorks 手繪 flipbook 原圖，本倉庫不收錄（KanaWorks_AI VFX Asset License 1.0：須署名，不可當素材包再發佈）。
+請自行下載後放進本目錄（godot/textures/）：
+- poison_charge_01.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/poison/poison_charge_01/poison_charge_01.png
+- poison_projectile_01.png <- 同上，assets/poison/poison_projectile_01/poison_projectile_01.png
+- poison_impact_01.png <- 同上，assets/poison/poison_impact_01/poison_impact_01.png
+- poison_impact_03.png <- 同上，assets/poison/poison_impact_03/poison_impact_03.png
+- poison_aura_01.png <- 同上，assets/poison/poison_aura_01/poison_aura_01.png
+使用時請署名：VFX: KanaWorks_AI (@KanaWorks_AI)
