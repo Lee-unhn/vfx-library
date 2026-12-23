@@ -1,0 +1,8 @@
+v1 範例需要5張 KanaWorks 手繪 flipbook 原圖，本倉庫不收錄（KanaWorks_AI VFX Asset License 1.0：須署名，不可當素材包再發佈）。
+請自行下載後改名放進本目錄（godot/textures/），檔名要去掉 _01／_02／_03，因為範例程式讀的是改名後的檔名：
+- wind_charge.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/wind/wind_charge_01/wind_charge_01.png
+- wind_slash.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/wind/wind_slash_01/wind_slash_01.png
+- wind_impact.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/wind/wind_impact_01/wind_impact_01.png
+- wind_vortex.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/wind/wind_vortex_01/wind_vortex_01.png
+- wind_aura.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/wind/wind_aura_01/wind_aura_01.png
+使用時請署名：VFX: KanaWorks_AI (@KanaWorks_AI)
