@@ -1,0 +1,8 @@
+v1 範例需要5張 KanaWorks 手繪 flipbook 原圖，本倉庫不收錄（KanaWorks_AI VFX Asset License 1.0：須署名，不可當素材包再發佈）。
+請自行下載後改名放進本目錄（godot/textures/），檔名要去掉 _01／_02／_03，因為範例程式讀的是改名後的檔名：
+- fire_charge.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/fire/fire_charge_01/fire_charge_01.png
+- fire_projectile.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/fire/fire_projectile_01/fire_projectile_01.png
+- fire_impact.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/fire/fire_impact_01/fire_impact_01.png
+- fire_impact2.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/fire/fire_impact_02/fire_impact_02.png
+- fire_aura.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/fire/fire_aura_01/fire_aura_01.png
+使用時請署名：VFX: KanaWorks_AI (@KanaWorks_AI)
