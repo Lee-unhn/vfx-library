@@ -1,0 +1,1029 @@
+{
+ "format": "maneki-vfx/0",
+ "name": "thunder_judgment_v1",
+ "comment": "v1 PROMPT (2026-12-21): Anime hand-drawn thunder judgment, Mika Mobile style, violet-white high contrast, isometric 2.5D, two-handed mage charging a swirling violet lightning orb between both palms, a big glowing rune circle drawing itself on the ground, a huge lightning bolt strikes down from the sky onto the dummy target, electric ring burst and a lingering crackling ground ring, dummy jolted and charred",
+ "space": "3d",
+ "duration": 1.8,
+ "palette": {
+  "core": "#a64dff",
+  "primary": "#b46bff",
+  "secondary": "#d9a7ff",
+  "accent": "#efe0ff",
+  "dark": "#150829"
+ },
+ "glow": {
+  "intensity": 0.9,
+  "bloom": 0.04,
+  "threshold": 1.0
+ },
+ "preview": {
+  "extent": 8.0,
+  "ground": 0,
+  "center": [
+   0,
+   1.15,
+   0
+  ]
+ },
+ "points": {
+  "hand": [
+   -6.9,
+   1.4,
+   1.0
+  ],
+  "target": [
+   6.65,
+   1.15,
+   -0.4
+  ]
+ },
+ "style": "anime",
+ "events": [
+  {
+   "type": "cue",
+   "at": 0.62,
+   "name": "burst"
+  }
+ ],
+ "layers": [
+  {
+   "id": "hand_light",
+   "type": "light",
+   "role": "light",
+   "start": 0,
+   "life": 0.55,
+   "follow": "hand",
+   "color": "$primary",
+   "range": 5.0,
+   "flicker": 0.4,
+   "flicker_rate": 16,
+   "energy": {
+    "curve": [
+     [
+      0,
+      0.2
+     ],
+     [
+      0.18,
+      0.9
+     ],
+     [
+      0.2,
+      1.8
+     ],
+     [
+      0.45,
+      0.7
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "comment": "The hand's light: rising with the charge, peaking as the orb leaves."
+  },
+  {
+   "id": "charge",
+   "type": "sprite",
+   "role": "core",
+   "start": 0,
+   "life": 0.4,
+   "follow": "hand",
+   "size": {
+    "curve": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.2,
+      3.6
+     ],
+     [
+      0.3,
+      2.6
+     ],
+     [
+      1,
+      0.6
+     ]
+    ],
+    "ease": "out"
+   },
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.4
+     ],
+     [
+      0.2,
+      1
+     ],
+     [
+      0.8,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "cells",
+      "op": "voronoi",
+      "scale": [
+       4,
+       4
+      ],
+      "speed": [
+       2,
+       -1.5
+      ],
+      "seed": 9
+     },
+     {
+      "id": "lines",
+      "op": "remap",
+      "in": "cells",
+      "from": [
+       0.4,
+       0.6
+      ],
+      "power": 2
+     },
+     {
+      "id": "ball",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 1,
+      "thickness": 0.3
+     },
+     {
+      "id": "zap",
+      "op": "math",
+      "fn": "multiply",
+      "a": "lines",
+      "b": "ball"
+     },
+     {
+      "id": "core",
+      "op": "shape",
+      "shape": "glow",
+      "radius": 0.35,
+      "thickness": 1.0
+     },
+     {
+      "id": "body",
+      "op": "math",
+      "fn": "max",
+      "a": "zap",
+      "b": "core"
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "body",
+      "gradient": [
+       [
+        0,
+        "$secondary"
+       ],
+       [
+        0.5,
+        "$primary"
+       ],
+       [
+        1,
+        "$core"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "body",
+    "emission": {
+     "curve": [
+      [
+       0,
+       2
+      ],
+      [
+       0.2,
+       4
+      ],
+      [
+       1,
+       1.5
+      ]
+     ]
+    }
+   },
+   "comment": "Chant: a ball of green-purple voronoi poison grows between both palms."
+  },
+  {
+   "id": "hand_arc_1",
+   "type": "beam",
+   "role": "sparks",
+   "start": 0.0,
+   "life": 0.1,
+   "shape": "jagged",
+   "from": "hand",
+   "follow": "hand",
+   "to": [
+    0.8,
+    1.2,
+    0.6
+   ],
+   "width": 0.08,
+   "jitter": 0.25,
+   "detail": 3,
+   "strike_rate": 40,
+   "seed": 81,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.4,
+      0.2
+     ],
+     [
+      0.6,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "hold"
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "line",
+      "op": "mask",
+      "axis": "v",
+      "start": 0,
+      "end": 1,
+      "feather_start": 0.1,
+      "feather_end": 0.1
+     }
+    ],
+    "color": "$secondary",
+    "alpha": "line",
+    "emission": 2.5
+   },
+   "comment": "Little purple arcs leap off the charging hand."
+  },
+  {
+   "id": "hand_arc_2",
+   "type": "beam",
+   "role": "sparks",
+   "start": 0.02,
+   "life": 0.1,
+   "shape": "jagged",
+   "from": "hand",
+   "follow": "hand",
+   "to": [
+    -0.6,
+    1.0,
+    -0.5
+   ],
+   "width": 0.08,
+   "jitter": 0.25,
+   "detail": 3,
+   "strike_rate": 40,
+   "seed": 82,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.4,
+      0.2
+     ],
+     [
+      0.6,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "hold"
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "line",
+      "op": "mask",
+      "axis": "v",
+      "start": 0,
+      "end": 1,
+      "feather_start": 0.1,
+      "feather_end": 0.1
+     }
+    ],
+    "color": "$primary",
+    "alpha": "line",
+    "emission": 2.5
+   },
+   "comment": "Little green arcs leap off the charging hand."
+  },
+  {
+   "id": "charge_drawn",
+   "type": "sprite",
+   "role": "core",
+   "start": 0,
+   "life": 0.4,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.6
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_charge",
+      "fps": 30,
+      "start": 6,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 2.0
+   },
+   "comment": "Hand-drawn chant swirl: KanaWorks poison_charge_01 (8x8, 30fps, frames 6-14, like 01 v6).",
+   "size": [
+    5.2,
+    5.2
+   ],
+   "follow": "hand"
+  },
+  {
+   "id": "burst_flash",
+   "type": "screen_flash",
+   "role": "flash",
+   "start": 0.62,
+   "life": 0.03,
+   "mode": "flash",
+   "color": "$accent",
+   "amount": 0.1
+  },
+  {
+   "id": "target_light",
+   "type": "light",
+   "role": "light",
+   "start": 0.58,
+   "life": 0.6,
+   "follow": "target",
+   "color": "$primary",
+   "range": 5.0,
+   "flicker": 0.5,
+   "flicker_rate": 18,
+   "seed": 5,
+   "energy": {
+    "curve": [
+     [
+      0,
+      1.0
+     ],
+     [
+      0.25,
+      0.6
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "ease": "out"
+   },
+   "comment": "V2: target light peak energy 1.8->1.0 (was blowing the burst centre white together with 4 additive layers)."
+  },
+  {
+   "id": "bolt_strike",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.58,
+   "life": 0.55,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.5,
+      0.8
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_strike",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       7
+      ],
+      "frames": 56
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.2
+   },
+   "comment": "Lightning bolt from the sky: thunder_strike_01 (8x7 upright), slams onto target at 0.62.",
+   "size": [
+    2.8,
+    5.0
+   ],
+   "position": [
+    6.65,
+    2.5,
+    -0.4
+   ]
+  },
+  {
+   "id": "burst_drawn",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.62,
+   "life": 0.5,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.4,
+      0.5
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_impact",
+      "fps": 45,
+      "start": 4,
+      "channel": "a",
+      "tiles": [
+       8,
+       8
+      ],
+      "frames": 64
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 0.9
+   },
+   "comment": "Electric ring burst: thunder_impact_01, starts frame 4 (frames 0-3 are a white starburst).",
+   "size": [
+    5.0,
+    5.0
+   ],
+   "follow": "target"
+  },
+  {
+   "id": "ground_ring",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.62,
+   "life": 1.18,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.5,
+      0.85
+     ],
+     [
+      1,
+      0.6
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_impact3",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       5
+      ],
+      "frames": 40
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.0
+   },
+   "comment": "Lingering crackling ground ring: thunder_impact_03 loop, stays to end of cycle.",
+   "size": [
+    4.5,
+    4.5
+   ],
+   "position": [
+    6.65,
+    1.2,
+    -0.4
+   ]
+  },
+  {
+   "id": "thunder_aura",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.62,
+   "life": 0.7,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      1
+     ],
+     [
+      0.7,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "sakuga_aura",
+      "fps": 30,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       8,
+       5
+      ],
+      "frames": 40
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.0
+   },
+   "comment": "Electric aura rising at target: thunder_aura_01.",
+   "size": [
+    2.6,
+    4.6
+   ],
+   "position": [
+    6.65,
+    2.7,
+    -0.4
+   ]
+  },
+  {
+   "id": "fog_puff",
+   "type": "sprite",
+   "role": "core",
+   "start": 0.62,
+   "life": 1.18,
+   "opacity": {
+    "curve": [
+     [
+      0,
+      0.9
+     ],
+     [
+      0.5,
+      0.95
+     ],
+     [
+      1,
+      0.8
+     ]
+    ]
+   },
+   "material": {
+    "nodes": [
+     {
+      "id": "inset",
+      "op": "uv_transform",
+      "scale": [
+       0.97,
+       0.97
+      ]
+     },
+     {
+      "id": "fb",
+      "op": "flipbook",
+      "uv": "inset",
+      "texture": "own_fog",
+      "fps": 16,
+      "start": 0,
+      "channel": "a",
+      "tiles": [
+       4,
+       4
+      ],
+      "frames": 16
+     },
+     {
+      "id": "ramp",
+      "op": "gradient_map",
+      "in": "fb",
+      "gradient": [
+       [
+        0,
+        "$dark"
+       ],
+       [
+        0.35,
+        "$secondary"
+       ],
+       [
+        0.8,
+        "$primary"
+       ],
+       [
+        1,
+        "$accent"
+       ]
+      ]
+     }
+    ],
+    "color": "ramp",
+    "alpha": "fb",
+    "emission": 1.2
+   },
+   "comment": "Pack's own soft fog (PIL-drawn round Thunder Judgment puffs) dominates the residual phase - opacity stays 0.8 to end of cycle.",
+   "size": {
+    "curve": [
+     [
+      0,
+      3.0
+     ],
+     [
+      0.5,
+      7.0
+     ],
+     [
+      1,
+      6.5
+     ]
+    ],
+    "ease": "out"
+   },
+   "position": [
+    6.65,
+    1.3,
+    -0.4
+   ]
+  },
+  {
+   "id": "fx_motes",
+   "type": "burst",
+   "role": "sparks",
+   "start": 0.62,
+   "count": 24,
+   "seed": 71,
+   "follow": "target",
+   "emit_shape": "sphere",
+   "emit_size": [
+    0.3,
+    0,
+    0
+   ],
+   "speed": [
+    4,
+    8
+   ],
+   "drag": 2,
+   "gravity": -2,
+   "lifetime": [
+    0.5,
+    1.0
+   ],
+   "size": [
+    0.08,
+    0.18
+   ],
+   "stretch": 0.14,
+   "shape": "spark",
+   "color": [
+    [
+     0,
+     "$core"
+    ],
+    [
+     0.35,
+     "$accent"
+    ],
+    [
+     0.7,
+     "$primary"
+    ],
+    [
+     1,
+     "$secondary"
+    ]
+   ],
+   "emission": 4,
+   "comment": "Element motes at target, first wave."
+  },
+  {
+   "id": "fx_motes_2",
+   "type": "burst",
+   "role": "sparks",
+   "start": 0.9,
+   "count": 16,
+   "seed": 72,
+   "follow": "target",
+   "emit_shape": "sphere",
+   "emit_size": [
+    0.3,
+    0,
+    0
+   ],
+   "speed": [
+    1,
+    3
+   ],
+   "drag": 1,
+   "gravity": -3,
+   "lifetime": [
+    0.6,
+    0.9
+   ],
+   "size": [
+    0.06,
+    0.14
+   ],
+   "stretch": 0.14,
+   "shape": "spark",
+   "color": [
+    [
+     0,
+     "$core"
+    ],
+    [
+     0.35,
+     "$accent"
+    ],
+    [
+     0.7,
+     "$primary"
+    ],
+    [
+     1,
+     "$secondary"
+    ]
+   ],
+   "emission": 4,
+   "comment": "Element motes at target, second slow wave at 0.90s."
+  }
+ ],
+ "assets": {
+  "sakuga_charge": {
+   "path": "res://textures/thunder_charge.png",
+   "tiles": "none"
+  },
+  "sakuga_strike": {
+   "path": "res://textures/thunder_strike.png",
+   "tiles": "none"
+  },
+  "sakuga_impact": {
+   "path": "res://textures/thunder_impact.png",
+   "tiles": "none"
+  },
+  "sakuga_impact3": {
+   "path": "res://textures/thunder_impact3.png",
+   "tiles": "none"
+  },
+  "sakuga_aura": {
+   "path": "res://textures/thunder_aura.png",
+   "tiles": "none"
+  },
+  "own_fog": {
+   "path": "res://textures/thunder-judgment_fog.png",
+   "tiles": "none"
+  }
+ }
+}
