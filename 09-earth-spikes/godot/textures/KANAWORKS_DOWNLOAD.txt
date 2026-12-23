@@ -1,0 +1,9 @@
+v1 範例需要6張 KanaWorks 手繪 flipbook 原圖，本倉庫不收錄（KanaWorks_AI VFX Asset License 1.0：須署名，不可當素材包再發佈）。
+請自行下載後改名放進本目錄（godot/textures/），檔名要去掉 _01／_02／_03，因為範例程式讀的是改名後的檔名：
+- rock_charge.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/rock/rock_charge_01/rock_charge_01.png
+- rock_column.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/rock/rock_column_01/rock_column_01.png
+- rock_column2.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/rock/rock_column_02/rock_column_02.png
+- rock_impact.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/rock/rock_impact_01/rock_impact_01.png
+- rock_impact3.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/rock/rock_impact_03/rock_impact_03.png
+- rock_aura.png <- https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx ，assets/rock/rock_aura_01/rock_aura_01.png
+使用時請署名：VFX: KanaWorks_AI (@KanaWorks_AI)
